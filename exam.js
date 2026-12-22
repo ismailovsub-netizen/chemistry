@@ -84,7 +84,56 @@ const EXAM=[
  ['Arrange them in order of increasing acid strength.',['ethanol < propanoic acid < ethanoic acid < chloroethanoic acid']],
  ['Explain the position of chloroethanoic acid.',['Chlorine is electronegative and pulls electrons away (−I).','This spreads the negative charge and stabilises the anion, so the equilibrium lies further right.']],
  ['Explain the position of ethanol.',['The ethoxide ion has its charge on one oxygen only, and the ethyl group (+I) destabilises it.','In a carboxylate ion the charge is spread over two oxygens, which makes it far more stable.']],
- ['Propanoic acid boils at 141 °C and butan-1-ol, with the same molar mass, at 118 °C. Explain.',['Both form hydrogen bonds between their molecules.','Those of the acid are stronger, and its molecules pair up as dimers, so more energy is needed.']]]}
+ ['Propanoic acid boils at 141 °C and butan-1-ol, with the same molar mass, at 118 °C. Explain.',['Both form hydrogen bonds between their molecules.','Those of the acid are stronger, and its molecules pair up as dimers, so more energy is needed.']]]},
+
+// Mock paper: four questions of 25 marks, all on topics in this app. A third entry in a part is text to read before it.
+{u:'m',id:'x-m1',title:'Equilibrium',intro:'Two equilibria: a mixture of gases, then a colour change in solution.',p:[
+ ['Give two features of a system in dynamic equilibrium.',['The forward and reverse reactions go on at equal rates.','The concentrations stay constant.'],'Nitrogen monoxide reacts with bromine vapour in a closed flask: 2NO(g) + Br_2(g) <=> 2NOBr(g), with ΔH < 0.'],
+ ['Write the expression for K_c.',['K_c = {[NOBr]^2//[NO]^2 [Br_2]}']],
+ ['0.60 mol NO and 0.40 mol Br_2 are put into a 2.0 dm^3 flask. At equilibrium 0.20 mol NO is left. Calculate the amounts of Br_2 and NOBr at equilibrium.',['0.60 − 0.20 = 0.40 mol NO has reacted.','Ratio 2 : 1, so 0.20 mol Br_2 has reacted and 0.40 − 0.20 = 0.20 mol is left.','Ratio 2 : 2, so 0.40 mol NOBr has formed.']],
+ ['Calculate K_c at this temperature.',['Divide by 2.0 dm^3: [NO] = 0.10, [Br_2] = 0.10 and [NOBr] = 0.20 mol dm^{-3}','K_c = {0.20^2//0.10^2 × 0.10}','K_c = 40']],
+ ['The volume is suddenly halved to 1.0 dm^3 at the same temperature. Use Q to show which way the reaction goes.',['All concentrations double: 0.20, 0.20 and 0.40 mol dm^{-3}','Q = {0.40^2//0.20^2 × 0.20} = 20','Q < K_c, so it goes forward and more NOBr forms.']],
+ ['The flask is heated instead, at constant volume. Predict and explain what happens to the amount of NOBr and to K_c.',['Heating favours the endothermic direction, which is the reverse one.','The amount of NOBr decreases.','K_c decreases.']],
+ ['Write the expression for K_c, and explain why water does not appear in it.',['K_c = {[CoCl_4^{2-}]//[Co(H_2O)_6^{2+}][Cl^-]^4}','Water is the solvent, so its concentration is practically constant.'],'Cobalt(II) ions change colour when chloride ions are added: Co(H_2O)_6^{2+}(aq) + 4Cl^-(aq) <=> CoCl_4^{2-}(aq) + 6H_2O(l). The ion on the left is pink, the one on the right is blue. A solution that holds both is purple.'],
+ ['Sodium chloride is dissolved in the purple solution. State and explain what you see.',['The solution turns bluer.','[Cl^-] rises, so the equilibrium shifts right to use some of it up.']],
+ ['The purple solution turns pink in ice and blue in hot water. Deduce the sign of ΔH for the forward reaction.',['Heating shifts the equilibrium to the right, and heating always favours the endothermic direction.','So the forward reaction is endothermic, ΔH > 0.']],
+ ['A few drops of silver nitrate solution give a white solid, and the blue colour fades to pink. Explain.',['Ag^+ + Cl^- -> AgCl(s), so [Cl^-] falls.','The equilibrium shifts left to replace the Cl^-.']],
+ ['What would a catalyst change, and what would it not change?',['Equilibrium is reached sooner, because both reactions speed up equally.','K_c and the position of equilibrium stay the same.']]]},
+{u:'m',id:'x-m2',title:'Acids and bases',intro:'A kettle cleaner contains methanoic acid, HCOOH. At 25 °C its K_a is 1.8 × 10^{-4}. M(HCOOH) = 46.03 g mol^{-1}.',p:[
+ ['Define a Brønsted–Lowry acid. Write the equation of methanoic acid with water and identify both conjugate pairs.',['A proton (H^+) donor.','HCOOH + H_2O <=> HCOO^- + H_3O^+','HCOOH/HCOO^-','H_3O^+/H_2O']],
+ ['Calculate the concentration of the diluted acid.',['n(HCOOH) = n(NaOH) = 0.150 × 0.0220 = 3.30 × 10^{-3} mol','c = {3.30 × 10^{-3}//0.0250} = 0.132 mol dm^{-3}'],'The cleaner is diluted 10 times. 25.0 cm^3 of the diluted acid is titrated with 0.150 mol dm^{-3} NaOH. Equivalence is reached at 22.0 cm^3.'],
+ ['Calculate the concentration of the acid in the cleaner itself, in mol dm^{-3} and in g dm^{-3}.',['0.132 × 10 = 1.32 mol dm^{-3}','1.32 × 46.03 = 60.8 g dm^{-3}']],
+ ['Calculate the pH of the diluted acid before any NaOH is added. State your assumption.',['The acid is only slightly ionised, so [HCOOH] ≈ 0.132 mol dm^{-3}','[H_3O^+] = √{1.8 × 10^{-4} × 0.132} = 4.9 × 10^{-3} mol dm^{-3}','pH = 2.31']],
+ ['What is the pH after 11.0 cm^3 of NaOH? Explain without a long calculation.',['This is half-equivalence, so [HCOOH] = [HCOO^-].','pH = pK_a = −log(1.8 × 10^{-4}) = 3.74']],
+ ['Is the pH at equivalence above, below or equal to 7? Explain with an equation.',['Above 7, because the flask holds HCOO^-, a weak base.','HCOO^- + H_2O <=> HCOOH + OH^-']],
+ ['The pH at equivalence is 8.3. Choose from methyl orange (3.1 to 4.4), bromothymol blue (6.0 to 7.6) and phenolphthalein (8.2 to 9.8). Justify.',['Phenolphthalein.','Its range contains the pH at equivalence.']],
+ ['Limescale is calcium carbonate. Write the equation for the cleaner dissolving it.',['2HCOOH + CaCO_3 -> Ca(HCOO)_2 + H_2O + CO_2: correct formulae','Balanced, with 2HCOOH.']],
+ ['Calculate the pH of this mixture.',['n(HCOOH) at the start = 0.250 × 0.500 = 0.125 mol','n(HCOO^-) = 0.050 mol, because OH^- turns the same amount of acid into its base','n(HCOOH) left = 0.125 − 0.050 = 0.075 mol','pH = 3.74 + log {0.050//0.075} = 3.56'],'0.050 mol of solid NaOH is dissolved in 500 cm^3 of 0.250 mol dm^{-3} methanoic acid. The volume does not change.'],
+ ['A few drops of strong acid are added to this mixture. Explain, with an equation, why its pH hardly changes.',['HCOO^- + H_3O^+ -> HCOOH + H_2O','The added acid is used up and the ratio of HCOO^- to HCOOH hardly changes.']]]},
+{u:'m',id:'x-m3',title:'Alcohols',intro:'Three liquids have the formula C_5H_{12}O. A is 2-methylbutan-2-ol, B is pentan-1-ol and C is pentan-2-ol.',p:[
+ ['Give the class of each alcohol.',['A is tertiary.','B is primary.','C is secondary.']],
+ ['Which of the three is chiral? Explain.',['C, pentan-2-ol.','Its carbon 2 carries four different groups: H, OH, CH_3 and C_3H_7.']],
+ ['B boils at 138 °C and A at 102 °C. Explain the difference.',['B is unbranched, so its molecules touch over a larger area and the London forces are stronger.','In A alkyl groups crowd the OH, so the hydrogen bonds between molecules are weaker.']],
+ ['One of the three gives a ketone with acidified potassium permanganate. Which one? Name the ketone and give the colour change.',['C','Pentan-2-one','From purple to colourless.']],
+ ['Write the half-equation for this oxidation.',['CH_3CH(OH)C_3H_7 -> CH_3COC_3H_7','+ 2H^+ + 2e^-']],
+ ['Combine it with MnO_4^- + 8H^+ + 5e^- -> Mn^{2+} + 4H_2O.',['Multiply the oxidation by 5 and the reduction by 2, so that 10 electrons cancel.','5CH_3CH(OH)C_3H_7 + 2MnO_4^- + 6H^+ -> 5CH_3COC_3H_7 + 2Mn^{2+} + 8H_2O']],
+ ['A reacts with HBr. Name the mechanism and describe its three steps. Say which steps are fast or slow.',['S_N1','A lone pair on the oxygen takes H^+ (fast).','Water leaves and a tertiary carbocation forms (slow).','Br^- attacks the carbocation (fast).']],
+ ['Twice as much Br^- does not make this reaction faster. Why?',['Br^- is not in the slow, rate-determining step.']],
+ ['B reacts with HBr by another mechanism. Name it and give two differences.',['S_N2','Br^- attacks while water leaves, in one step through a transition state, with no carbocation.','Br^- is in the rate-determining step, so its concentration does affect the rate.']],
+ ['B is heated to 170 °C with excess concentrated sulfuric acid. Write the equation, name the type of reaction and give a test for the organic product.',['CH_3CH_2CH_2CH_2CH_2OH -> CH_3CH_2CH_2CH=CH_2 + H_2O','Elimination (intramolecular dehydration)','Bromine water turns from orange to colourless.']]]},
+{u:'m',id:'x-m4',title:'Carbonyl compounds, acids and esters',intro:'An unlabelled bottle, then an ester that smells of pears.',p:[
+ ['What does each test show?',['2,4-DNPH: X contains a C=O group.','Fehling\u2019s: X is easily oxidised, so it is an aldehyde and not a ketone.'],'X is a liquid with the formula C_4H_8O and an unbranched chain. It gives a yellow-orange precipitate with 2,4-DNPH. Warmed with Fehling\u2019s solution, it gives a brick-red precipitate.'],
+ ['Name X and write its condensed formula.',['Butanal','CH_3CH_2CH_2CHO']],
+ ['Name the ketone with the same formula.',['Butanone']],
+ ['What is the brick-red solid, and what has happened to the copper ions?',['Copper(I) oxide, Cu_2O','Cu^{2+} has been reduced to Cu^+: it has gained an electron.']],
+ ['X reacts with HCN. Describe the mechanism.',['The nucleophile CN^- gives its lone pair to the δ+ carbon of the C=O.','The electrons of the double bond move onto the oxygen.','The O^- takes a proton.']],
+ ['Write the condensed formula of the product.',['CH_3CH_2CH_2CH(OH)CN']],
+ ['The product has a chiral centre, but it does not rotate plane-polarised light. Explain.',['The C=O is flat, so CN^- attacks from both sides equally.','Equal amounts of the two enantiomers form: a racemic mixture.']],
+ ['Write the equation for making the ester.',['CH_3COOH + CH_3CH_2CH_2OH <=> CH_3COOCH_2CH_2CH_3 + H_2O: correct formulae','⇌ arrow and water as a product']  ,'Propyl ethanoate smells of pears. 12.0 g of ethanoic acid (M = 60.06 g mol^{-1}) is heated with excess propan-1-ol and a little concentrated sulfuric acid. 13.9 g of the ester (M = 102.15 g mol^{-1}) is collected.'],
+ ['Calculate the percentage yield.',['n(acid) = {12.0//60.06} = 0.200 mol','Theoretical yield = 0.200 × 102.15 = 20.4 g','{13.9//20.4} × 100 % = 68 %']],
+ ['Give two jobs of the sulfuric acid.',['It is a catalyst.','It removes water, which shifts the equilibrium towards the ester.']],
+ ['Put ethanoic acid, fluoroethanoic acid and propan-1-ol in order of increasing acid strength. Explain both ends of your list.',['propan-1-ol < ethanoic acid < fluoroethanoic acid','Fluorine pulls electrons away (−I), which spreads the charge and stabilises the anion.','The propoxide ion keeps its charge on one oxygen, and the alkyl group (+I) destabilises it further.']],
+ ['Ethanoic acid and propan-1-ol cannot make a polyester. What kind of molecules can, and what is this type of polymerisation called?',['One with two COOH groups and one with two OH groups, so that the chain can grow at both ends.','Condensation polymerisation: each link loses one H_2O.']]]}
 ];
 
 const REF=[
@@ -116,25 +165,9 @@ The last line is for a conjugate pair only.
 At half-equivalence pH = pK_a.
 **Indicator**: colour change over about pK_{In} ± 1.`},
 {id:'r-definitions',title:'Definitions',b:`
-Learn these. Each number is the marks it is usually worth.
+Learn these. A number is the marks it is usually worth.
 | Term | Say this |
-| Acid (Brønsted–Lowry) | A proton (H^+) donor. (1) |
-| Base (Brønsted–Lowry) | A proton acceptor. (1) |
-| Strong acid | Fully ionises in water. (1) |
-| Weak acid | Only partially ionises in water. (1) |
-| Conjugate pair | Two species that differ by one H^+. (1) |
-| Amphoteric | Can act as an acid and as a base. (1) |
-| Buffer solution | Resists large changes in pH (1) when small amounts of a strong acid or strong base are added (1). |
-| Equivalence point | Where the titrated substance and the titrant have been mixed in the ratio of the balanced equation. (1) |
-| End point | Where the indicator changes colour. (1) |
-| Dynamic equilibrium | Forward and reverse reactions go on at equal rates (1), so the concentrations stay constant (1). |
-| Closed system | No matter can enter or leave. (1) |
-| Le Chatelier\u2019s principle | When a system at equilibrium is disturbed, the position of equilibrium shifts (1) so as to counteract the effect of the disturbance (1). |
-| Nucleophile | A negative ion or neutral molecule that donates an electron pair to form a covalent bond. (1) |
-| Electrophile | A positive ion or neutral molecule that accepts an electron pair. (1) |
-| Homologous series | Compounds with the same functional group and general formula, each differing from the next by CH_2. (1) |
-| Chiral centre | A carbon atom joined to four different groups. (1) |
-| Racemic mixture | Equal amounts of both enantiomers. It does not rotate plane-polarised light. (1) |`},
+${CARDS.filter(c=>c.kind==='Definition').map(c=>`| ${c.q} | ${c.a} |`).join('\n')}`},
 {id:'r-mistakes',title:'Common mistakes',b:`
 **Equations**
 - Use <=> for weak acids, weak bases and equilibria, -> for complete reactions.

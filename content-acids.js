@@ -1,4 +1,4 @@
-unit('a','Acids and bases','Protons on the move: pH, buffers, titrations and indicators.',[
+unit('a','Acids and bases','pH, buffers and titrations',[
 
 lesson('a-def','Acids give protons, bases take them',[
 T('Brønsted–Lowry',`- An **acid** is a proton (H^+) donor.

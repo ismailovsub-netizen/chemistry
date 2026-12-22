@@ -1,4 +1,4 @@
-unit('f','Foundations','Atoms, moles, equations, logs, forces and the words of organic chemistry.',[
+unit('f','Foundations','Atoms, moles and equations',[
 
 lesson('f-ions','Atoms, ions and formulae',[
 T('Everything is made of atoms',`An **atom** has a tiny nucleus of positive protons and neutral neutrons, with negative electrons around it. It has as many electrons as protons, so it is neutral.

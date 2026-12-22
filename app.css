@@ -100,6 +100,7 @@ body.playing #tabs{display:none}
 .pbody{overflow-y:auto}
 .pin{max-width:640px;margin:0 auto;padding:14px 20px 28px}
 .pin>*+*{margin-top:14px}
+.pair{display:flex;gap:10px}
 .pfoot{padding:10px 20px calc(env(safe-area-inset-bottom) + 14px);max-width:640px;width:100%;margin:0 auto}
 .kick{color:var(--label-2);font-size:.882rem;font-weight:600}
 .qtext{font-size:1.18rem;line-height:1.38;font-weight:600}

@@ -1,4 +1,4 @@
-unit('e','Equilibrium','Reactions that go both ways, and how to predict where they settle.',[
+unit('e','Equilibrium','Reactions that go both ways',[
 
 lesson('e-dynamic','What equilibrium means',[
 T('Some reactions go both ways',`- **Irreversible**: goes forward only, until a reactant runs out. Arrow ->

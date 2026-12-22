@@ -6,7 +6,10 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave
 
 const LESSONS=UNITS.flatMap(u=>u.lessons.map(l=>({...l,u})));
 const ASK={};for(const l of LESSONS)for(const i of l.items)if(i.id)ASK[i.id]={...i,l};
-const idsOf=u=>Object.keys(ASK).filter(id=>ASK[id].l.u.id===u);
+for(const c of CARDS)ASK[c.id]={...c,l:{u:UNITS.find(u=>u.id===c.u)}};
+const idsOf=u=>Object.keys(ASK).filter(id=>ASK[id].t!=='c'&&ASK[id].l.u.id===u);
+const DECKS=[['cards-d','Definition'],['cards-f','Formula']],deck=kind=>CARDS.filter(c=>c.kind===kind).map(c=>c.id);
+const knownOf=ids=>`${ids.filter(id=>S.q[id]&&S.q[id][0]>0).length} of ${ids.length}`;
 const dueIds=()=>Object.keys(S.q).filter(id=>ASK[id]&&isDue(S.q[id],today())).sort((a,b)=>S.q[a][1]-S.q[b][1]);
 const missedIds=()=>Object.keys(S.q).filter(id=>ASK[id]&&S.q[id][0]===0);
 const nextLesson=()=>LESSONS.find(l=>!S.done[l.id]);
@@ -25,10 +28,11 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();askInstall=e;if(lo
 const PAGES={
   learn(){
     const n=nextLesson(),d=LESSONS.filter(l=>S.done[l.id]).length,going=n&&S.at&&S.at.l===n.id;
-    return `<h1 tabindex="-1">Learn</h1>
+    return `<h1 tabindex="-1">Chemistry from zero</h1>
     ${n?`<div class="hero">${strip()}<p class="kick">${d?'Next up':'Start here'} · ${n.u.name}</p><h2>${fmt(n.title)}</h2><a class="btn" href="#l-${n.id}">${going?'Continue':'Start'} · ${minutes(n)} min</a></div>`
        :`<div class="hero">${strip()}<h2>All ${LESSONS.length} lessons done</h2><p>Keep it fresh in Practise, then work through the exam questions.</p><a class="btn" href="#exam">Go to exam questions</a></div>`}
-    <div class="list">${UNITS.map(u=>{const k=u.lessons.filter(l=>S.done[l.id]).length,m=u.lessons.length;return row('u-'+u.id,u.name,`${k} of ${m}`,'',ring(k,m))}).join('')}</div>
+    <h2>Your course</h2>
+    <div class="list">${UNITS.map(u=>{const k=u.lessons.filter(l=>S.done[l.id]).length,m=u.lessons.length;return row('u-'+u.id,u.name,`${k} of ${m}`,u.about,ring(k,m))}).join('')}</div>
     ${canInstall()?`<div class="list">${row('install','Put this app on your home screen','','Then it opens full screen and works offline')}</div>`:''}
     ${canSave?'':'<p class="note">This browser is not letting the app save, so your progress will be lost when you close it. Turn off private browsing to keep it.</p>'}`;
   },
@@ -36,17 +40,22 @@ const PAGES={
     const due=dueIds(),miss=missedIds(),seen=Object.keys(S.q).filter(id=>ASK[id]).length;
     const next=seen&&!due.length?Math.min(...Object.keys(S.q).filter(id=>ASK[id]).map(id=>S.q[id][1]))-today():0;
     return `<h1 tabindex="-1">Practise</h1>
-    <div class="card">${due.length?`<h2>${plural(due.length,'question')} due today</h2><p class="sec">Picked because it is time to see them again.</p><a class="btn" href="#mix">Start · ${plural(Math.min(due.length,10),'question')}</a>`
-      :seen?`<h2>Nothing due today</h2><p class="sec">The next questions come back ${next===1?'tomorrow':`in ${plural(next,'day')}`}. You can still practise any topic below.</p>`
+    <div class="card">${due.length?`<h2>${plural(due.length,'review')} due today</h2><p class="sec">Picked because it is time to see them again.</p><a class="btn" href="#mix">Start · ${plural(Math.min(due.length,10),'review')}</a>`
+      :seen?`<h2>Nothing due today</h2><p class="sec">The next reviews come back ${next===1?'tomorrow':`in ${plural(next,'day')}`}. You can still practise any topic below.</p>`
       :`<h2>Your reviews will appear here</h2><p class="sec">Finish a lesson and its questions come back a few days later, just before you would forget them. The ones you miss come back the next day.</p><a class="btn" href="#l-${LESSONS[0].id}">Start the first lesson</a>`}</div>
-    ${miss.length?`<div class="list">${row('missed','Questions you missed',miss.length)}</div>`:''}
-    <h2>By topic</h2>
-    <div class="list">${UNITS.map(u=>{const ids=idsOf(u.id),k=ids.filter(id=>S.q[id]&&S.q[id][0]>0).length;return row('t-'+u.id,u.name,`${k} of ${ids.length}`,'10 questions, weakest first')}).join('')}</div>
-    <p class="note">The numbers show how many questions you got right the last time you saw them.</p>`;
+    ${miss.length?`<div class="list">${row('missed','Missed last time',miss.length)}</div>`:''}
+    <h2>Flashcards</h2>
+    <div class="list">${DECKS.map(([h,kind])=>row(h,kind+'s',knownOf(deck(kind)),'10 cards, weakest first')).join('')}</div>
+    <h2>Questions by topic</h2>
+    <div class="list">${UNITS.map(u=>row('t-'+u.id,u.name,knownOf(idsOf(u.id)),'10 questions, weakest first')).join('')}</div>
+    <p class="note">The numbers show how many you got right the last time you saw them.</p>`;
   },
   exam(){
+    const mock=EXAM.filter(x=>x.u==='m'),done=mock.filter(x=>S.x[x.id]!=null),mark=x=>S.x[x.id]!=null?`${S.x[x.id]} of ${total(x)}`:`${total(x)} marks`;
     return `<h1 tabindex="-1">Exam</h1>
-    ${UNITS.map(u=>`<h2>${u.name}</h2><div class="list">${EXAM.filter(x=>x.u===u.id).map(x=>row(x.id,fmt(x.title),S.x[x.id]!=null?`${S.x[x.id]} of ${total(x)}`:`${total(x)} marks`)).join('')}</div>`).join('')}
+    <h2>Mock paper</h2><p class="sec">${done.length===mock.length?`Your total: ${mock.reduce((n,x)=>n+S.x[x.id],0)} of 100 marks.`:'100 marks in 3 hours, so about 45 minutes a question. All of it is on the topics in this app.'}</p>
+    <div class="list">${mock.map((x,i)=>row(x.id,`Question ${i+1}`,mark(x),fmt(x.title))).join('')}</div>
+    ${UNITS.map(u=>`<h2>${u.name}</h2><div class="list">${EXAM.filter(x=>x.u===u.id).map(x=>row(x.id,fmt(x.title),mark(x))).join('')}</div>`).join('')}
     <p class="note">These questions were written for this app in the style of the Bac.</p>`;
   },
   lookup(){
@@ -92,7 +101,7 @@ const had=(key,marks)=>marks.filter((m,i)=>(R[key]?.on||{})[i]).length;
 
 const examPage=x=>`<a class="back" href="#exam">Exam</a><h1 tabindex="-1">${fmt(x.title)}</h1><div class="card"><p>${fmt(x.intro)}</p></div>
   <p class="note">Write each answer on paper first. Then open the marks one by one and tick the ones you had.</p>
-  ${x.p.map((p,i)=>`<div class="card"><p class="kick">${'abcdefgh'[i]}) ${plural(p[1].length,'mark')}</p><h3>${fmt(p[0])}</h3>${scheme(x.id+'.'+i,p[1])}</div>`).join('')}
+  ${x.p.map((p,i)=>`${p[2]?`<div class="card"><p>${fmt(p[2])}</p></div>`:''}<div class="card"><p class="kick">${'abcdefghijkl'[i]}) ${plural(p[1].length,'mark')}</p><h3>${fmt(p[0])}</h3>${scheme(x.id+'.'+i,p[1])}</div>`).join('')}
   <div class="card" id="score" role="status"></div>`;
 const scoreBox=x=>{const n=x.p.reduce((s,p,i)=>s+had(x.id+'.'+i,p[1]),0),open=x.p.every((p,i)=>R[x.id+'.'+i].n===p[1].length);if(open){S.x[x.id]=n;save()}
   $('#score').innerHTML=`<h2>${n} of ${total(x)} marks</h2><p class="sec">${open?(n===total(x)?'Full marks.':'Read the marks you missed again, then try it once more another day.'):'Open every mark to save your score.'}</p>`};
@@ -116,14 +125,15 @@ function card(){
   view.querySelector('.pbody').focus({preventScroll:true});
 }
 const body=it=>{
-  const again=P.i>=P.n?'<p class="kick">Once more</p>':P.lesson||!it.l?'':`<p class="kick">${it.l.u.name}</p>`;
+  const again=P.i>=P.n?'<p class="kick">Once more</p>':P.lesson||!it.l?'':`<p class="kick">${it.kind?it.kind+' · ':''}${it.l.u.name}</p>`;
   if(it.t==='t'){const f=it.f&&FIG[it.f]();return `<h2>${fmt(it.h)}</h2><div class="md">${blocks(it.b)}</div>${f?`<div class="fig">${f.html||f}</div>`:''}`}
   const q=`${again}<p class="qtext" id="q">${fmt(it.q)}</p>`;
   if(it.t==='q'){P.now.o=shuffle(it.o.map((x,i)=>i));return `${q}<div class="opts" role="group" aria-labelledby="q">${P.now.o.map(i=>`<button type="button" class="opt" data-act="opt" data-i="${i}"><span>${fmt(it.o[i])}</span></button>`).join('')}</div><div id="fb" role="status"></div>`}
   if(it.t==='n')return `${q}<form class="num"><input id="ans" inputmode="decimal" autocomplete="off" aria-labelledby="q" placeholder="Answer"><span>${fmt(it.u)}</span><button class="btn">Check</button></form><div id="fb" role="status"></div>`;
+  if(it.t==='c')return `${q}<p class="sec">Say it or write it down, then check.</p><div id="fb" role="status"></div>`;
   R[it.id]=null;return `${q}<p class="sec">Write it on paper or say it out loud. Then open the marks and tick the ones you had.</p>${scheme(it.id,it.m)}`;
 };
-const foot=it=>it.t==='t'?'<button class="btn" data-act="next">Continue</button>':`<button class="btn" data-act="next" disabled>${{q:'Choose an answer',n:'Type your answer',w:'Open every mark first'}[it.t]}</button>`;
+const foot=it=>it.t==='t'?'<button class="btn" data-act="next">Continue</button>':it.t==='c'?'<button class="btn" data-act="flip">Show the answer</button>':`<button class="btn" data-act="next" disabled>${{q:'Choose an answer',n:'Type your answer',w:'Open every mark first'}[it.t]}</button>`;
 
 function answered(it,ok){
   if(!(it.id in P.first)){P.first[it.id]=ok;S.q[it.id]=grade(S.q[it.id],ok,today());save()}
@@ -159,6 +169,7 @@ function route(){
   const lesson=k==='l'&&LESSONS.find(l=>l.id===id),u=(k==='u'||k==='t')&&UNITS.find(u=>u.id===id),x=EXAM.find(x=>x.id===h),ref=REF.find(r=>r.id===h);
   if(lesson)return start({lesson,items:[...lesson.items],from:'u-'+lesson.u.id});
   if(k==='t'&&u)return start({items:pick(idsOf(id),S.q,today(),10).map(i=>ASK[i]),from:'practise'});
+  const d=DECKS.find(d=>d[0]===h);if(d)return start({items:pick(deck(d[1]),S.q,today(),10).map(i=>ASK[i]),from:'practise'});
   if(h==='mix'&&dueIds().length)return start({items:dueIds().slice(0,10).map(i=>ASK[i]),from:'practise'});
   if(h==='missed'&&missedIds().length)return start({items:shuffle(missedIds()).slice(0,10).map(i=>ASK[i]),from:'practise'});
   if(x)x.p.forEach((p,i)=>R[x.id+'.'+i]=null);
@@ -180,6 +191,12 @@ const ACT={
     view.querySelectorAll('.opt').forEach(o=>{o.disabled=true;const r=o.dataset.i==='0';if(r||o===b){o.classList.add(r?'ok':'bad');o.insertAdjacentHTML('beforeend',`<b class="mk" role="img" aria-label="${r?'Right answer':'Your answer, wrong'}">${r?'✓':'✕'}</b>`)}});
     answered(it,ok);feedback(it,ok);
   },
+  flip(){
+    $('#fb').innerHTML=`<div class="card md">${blocks(P.items[P.i].a)}</div>`;
+    const f=view.querySelector('.pfoot');f.innerHTML='<div class="pair"><button class="btn soft" data-act="knew" data-ok="">Not yet</button><button class="btn" data-act="knew" data-ok="1">I knew it</button></div>';
+    f.querySelector('.btn').focus({preventScroll:true});
+  },
+  knew(b){answered(P.items[P.i],!!b.dataset.ok);P.i++;card()},
   reveal(b){marking(b,r=>{r.n++})},
   had(b){marking(b,r=>{r.on[b.dataset.i]=!r.on[b.dataset.i]},b.dataset.i)},
   async install(){await askInstall.prompt();askInstall=null;route()}

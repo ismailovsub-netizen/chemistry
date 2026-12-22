@@ -1,7 +1,7 @@
 // Keeps the whole app on the phone so it opens without internet.
 // build.mjs writes the letters after "chemistry-" from the contents of the files: that is how phones learn there is something new.
-const NAME='chemistry-2b163bb354';
-const FILES=['./','index.html','app.css','core.js','fig.js','content-foundations.js','content-equilibrium.js','content-acids.js','content-oxygen.js','exam.js','app.js','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
+const NAME='chemistry-c46fdd8862';
+const FILES=['./','index.html','app.css','core.js','fig.js','content-foundations.js','content-equilibrium.js','content-acids.js','content-oxygen.js','cards.js','exam.js','app.js','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
 addEventListener('install',e=>{e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))));skipWaiting()});
 // Other apps can share this web address, so only this app's old copies are deleted.
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('chemistry-')&&k!==NAME).map(k=>caches.delete(k)))).then(()=>clients.claim())));

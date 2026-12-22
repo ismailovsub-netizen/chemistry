@@ -1,4 +1,4 @@
-unit('o','Compounds with oxygen','Alcohols, ethers, aldehydes, ketones, carboxylic acids and esters.',[
+unit('o','Compounds with oxygen','From alcohols to esters',[
 
 lesson('o-names','Families and names',[
 T('The functional group names the family',`| Family | Group | Example |
