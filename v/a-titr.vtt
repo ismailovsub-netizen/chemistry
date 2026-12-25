@@ -1,0 +1,289 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.919
+Titrations.
+
+00:00:01.259 --> 00:00:06.182
+You will learn how to find an unknown concentration, and how to read a titration curve:
+
+00:00:06.402 --> 00:00:10.211
+the equivalence point, pKa, and the pH at equivalence.
+
+00:00:11.381 --> 00:00:14.583
+In a titration you find an unknown concentration.
+
+00:00:14.923 --> 00:00:18.707
+The flask contains a measured volume of the unknown solution.
+
+00:00:19.047 --> 00:00:23.269
+The burette contains a solution of known concentration, called the titrant.
+
+00:00:23.689 --> 00:00:26.839
+Add the titrant slowly, until the reaction is complete.
+
+00:00:27.179 --> 00:00:29.595
+An indicator changes colour at that moment.
+
+00:00:29.935 --> 00:00:31.843
+Then read the volume on the burette.
+
+00:00:32.262 --> 00:00:33.363
+Equivalence point:
+
+00:00:33.583 --> 00:00:37.824
+the two substances have been mixed in the ratio of the balanced equation.
+
+00:00:38.244 --> 00:00:39.042
+End point:
+
+00:00:39.262 --> 00:00:40.817
+the indicator changes colour.
+
+00:00:41.157 --> 00:00:44.043
+A good indicator changes at the equivalence point.
+
+00:00:45.213 --> 00:00:46.067
+Three steps.
+
+00:00:46.407 --> 00:00:46.990
+One:
+
+00:00:47.210 --> 00:00:50.881
+moles of the titrant, from its concentration and its volume.
+
+00:00:51.301 --> 00:00:53.801
+VE is the volume added at equivalence.
+
+00:00:54.221 --> 00:00:54.752
+Two:
+
+00:00:54.972 --> 00:00:56.836
+use the ratio in the equation.
+
+00:00:57.176 --> 00:00:57.770
+Three:
+
+00:00:57.990 --> 00:01:00.528
+divide by the volume that was in the flask.
+
+00:01:00.948 --> 00:01:01.652
+Example:
+
+00:01:01.872 --> 00:01:12.787
+twenty point zero cubic centimetres of ethanoic acid needs sixteen point zero cubic centimetres of sodium hydroxide, zero point one zero zero.
+
+00:01:13.127 --> 00:01:16.703
+One point six zero times ten to the minus three moles.
+
+00:01:17.043 --> 00:01:18.586
+The ratio is one to one.
+
+00:01:18.926 --> 00:01:22.033
+Divide by zero point zero two zero zero:
+
+00:01:22.253 --> 00:01:25.837
+the concentration is zero point zero eight zero zero.
+
+00:01:27.007 --> 00:01:33.002
+This graph shows the pH in the flask, against the volume of base added, in cubic centimetres.
+
+00:01:33.342 --> 00:01:35.425
+The acid is hydrochloric acid.
+
+00:01:35.765 --> 00:01:37.219
+It starts at pH one.
+
+00:01:37.639 --> 00:01:39.554
+At first the pH changes slowly.
+
+00:01:40.739 --> 00:01:43.099
+Then, near equivalence, it rises steeply.
+
+00:01:43.439 --> 00:01:46.233
+One drop changes the pH by several units.
+
+00:01:46.653 --> 00:01:50.512
+After that, there is an excess of base, and the curve becomes flat again.
+
+00:01:50.932 --> 00:01:55.827
+The equivalence point is in the middle of the steep part, here at twenty cubic centimetres.
+
+00:01:56.167 --> 00:02:00.679
+Only sodium and chloride ions are in the water, so the pH is seven.
+
+00:02:01.849 --> 00:02:05.716
+Now the same concentration of a weak acid, ethanoic acid.
+
+00:02:06.056 --> 00:02:08.880
+It starts higher, at pH two point eight seven.
+
+00:02:09.299 --> 00:02:10.929
+Compare it with the strong acid.
+
+00:02:11.269 --> 00:02:15.847
+It needs the same volume of base, because it contains the same number of moles.
+
+00:02:16.267 --> 00:02:19.381
+At equivalence, all of the acid has become ethanoate.
+
+00:02:19.721 --> 00:02:23.047
+Ethanoate is a weak base, so the pH is above seven:
+
+00:02:23.267 --> 00:02:24.535
+eight point seven two.
+
+00:02:25.705 --> 00:02:29.309
+Half-equivalence is the point where half of VE has been added:
+
+00:02:29.529 --> 00:02:31.375
+here, ten cubic centimetres.
+
+00:02:31.795 --> 00:02:36.414
+Half of the acid has become a minus, so HA and a minus are equal.
+
+00:02:36.754 --> 00:02:38.706
+Then the pH equals pKa.
+
+00:02:39.046 --> 00:02:41.017
+Here you read four point seven four.
+
+00:02:41.437 --> 00:02:43.931
+The flat part around it is the buffer region.
+
+00:02:44.271 --> 00:02:46.719
+Both HA and a minus are present.
+
+00:02:47.889 --> 00:02:51.195
+Use the method of tangents to find the equivalence point.
+
+00:02:51.535 --> 00:02:52.118
+One:
+
+00:02:52.338 --> 00:02:54.661
+draw a tangent just before the steep part.
+
+00:02:55.001 --> 00:02:55.533
+Two:
+
+00:02:55.753 --> 00:02:57.965
+draw a parallel tangent just after it.
+
+00:02:58.385 --> 00:02:58.978
+Three:
+
+00:02:59.198 --> 00:03:02.060
+draw a third parallel line, exactly in the middle.
+
+00:03:02.400 --> 00:03:04.686
+It crosses the curve at the equivalence point.
+
+00:03:05.026 --> 00:03:06.410
+Read VE below it.
+
+00:03:07.580 --> 00:03:12.552
+With ammonia in the flask and hydrochloric acid in the burette, the curve goes down.
+
+00:03:12.972 --> 00:03:17.168
+At equivalence, all the ammonia has become ammonium, a weak acid.
+
+00:03:17.508 --> 00:03:19.095
+The pH is below seven:
+
+00:03:19.315 --> 00:03:20.538
+five point two eight.
+
+00:03:20.958 --> 00:03:25.489
+At half-equivalence you read pKa of the conjugate acid, ammonium:
+
+00:03:25.709 --> 00:03:27.054
+nine point two five.
+
+00:03:27.474 --> 00:03:30.751
+To get pKb of ammonia, subtract from fourteen:
+
+00:03:30.971 --> 00:03:32.429
+four point seven five.
+
+00:03:33.599 --> 00:03:36.358
+The pH at equivalence is not always seven.
+
+00:03:36.778 --> 00:03:38.171
+Look at what is in the flask.
+
+00:03:38.511 --> 00:03:40.033
+Only spectator ions:
+
+00:03:40.253 --> 00:03:40.833
+seven.
+
+00:03:41.173 --> 00:03:42.067
+A weak base:
+
+00:03:42.287 --> 00:03:43.143
+above seven.
+
+00:03:43.483 --> 00:03:44.399
+A weak acid:
+
+00:03:44.619 --> 00:03:45.507
+below seven.
+
+00:03:46.677 --> 00:03:47.728
+Exam question.
+
+00:03:48.068 --> 00:04:00.097
+Twenty-five point zero cubic centimetres of ethylamine, a weak base, needs eighteen point zero cubic centimetres of hydrochloric acid, zero point zero two zero zero.
+
+00:04:00.437 --> 00:04:04.965
+After nine point zero cubic centimetres, the pH is ten point eight.
+
+00:04:05.305 --> 00:04:07.724
+Find the concentration, and pKb.
+
+00:04:08.144 --> 00:04:09.687
+The ratio is one to one.
+
+00:04:10.027 --> 00:04:11.080
+Moles of acid:
+
+00:04:11.300 --> 00:04:16.526
+zero point zero two zero zero times zero point zero one eight zero.
+
+00:04:16.866 --> 00:04:22.458
+That is three point six zero times ten to the minus four moles, for the acid and for the base.
+
+00:04:22.878 --> 00:04:24.864
+Divide by the volume in the flask.
+
+00:04:25.204 --> 00:04:28.575
+The concentration is zero point zero one four four.
+
+00:04:29.495 --> 00:04:32.426
+Nine point zero is half of eighteen point zero.
+
+00:04:32.766 --> 00:04:37.719
+This is half-equivalence, so the pH equals pKa of the conjugate acid.
+
+00:04:38.139 --> 00:04:41.566
+pKb is fourteen point zero minus ten point eight:
+
+00:04:41.786 --> 00:04:42.814
+three point two.
+
+00:04:43.234 --> 00:04:46.118
+Ten point eight is pKa, not pKb.
+
+00:04:47.288 --> 00:04:47.957
+Remember.
+
+00:04:48.297 --> 00:04:51.835
+At equivalence, the amounts are in the ratio of the equation.
+
+00:04:52.175 --> 00:04:53.465
+Find c from VE.
+
+00:04:53.885 --> 00:04:56.712
+At half-equivalence, pH equals pKa.
+
+00:04:57.132 --> 00:05:00.666
+The pH at equivalence depends on what is in the flask.

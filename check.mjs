@@ -6,6 +6,7 @@ const c=vm.createContext({});
 vm.runInContext(['core','fig','content-foundations','content-equilibrium','content-acids','content-oxygen','cards','exam'].map(f=>read(f+'.js')).join('\n')+';this.o={UNITS,CARDS,EXAM,REF,FIG,fmt,blocks,near}',c);
 const {UNITS,CARDS,EXAM,REF,FIG,fmt,blocks,near}=c.o,L=UNITS.flatMap(u=>u.lessons),I=L.flatMap(l=>l.items);
 const ids=[...L.map(l=>l.id),...I.map(i=>i.id).filter(Boolean),...CARDS.map(x=>x.id),...EXAM.map(x=>x.id),...REF.map(x=>x.id)];
+for(const [,id] of /const VIDEOS=\{(.*?)\}/s.exec(read('app.js'))[1].matchAll(/'([\w-]+)':/g)){if(!L.some(l=>l.id===id))bad.push('video without lesson '+id);for(const e of ['mp4','vtt','jpg'])if(!fs.existsSync(`${dir}v/${id}.${e}`))bad.push(`missing v/${id}.${e}`)}
 if(new Set(ids).size!==ids.length)bad.push('double id');
 for(const id of JSON.parse(read('ids.json')))if(!ids.includes(id))bad.push('lost id '+id);
 const texts=[...I.flatMap(i=>[i.h,i.b,i.q,...(i.o||[]),i.w,...(i.m||[])]),...CARDS.flatMap(x=>[x.q,x.a]),...EXAM.flatMap(x=>[x.title,x.intro,...x.p.flatMap(p=>[p[0],...p[1],p[2],p[3]])]),...REF.map(r=>r.b)].filter(Boolean);

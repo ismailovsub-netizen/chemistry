@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.035
+The pH scale.
+
+00:00:01.375 --> 00:00:08.617
+You will learn how to calculate a pH, how to go back to a concentration, and how to use the ionic product of water.
+
+00:00:09.787 --> 00:00:14.193
+The pH tells you the concentration of H₃O⁺ in a solution.
+
+00:00:14.613 --> 00:00:18.699
+Square brackets mean concentration, in moles per cubic decimetre.
+
+00:00:19.119 --> 00:00:23.739
+pH is minus the logarithm, to base ten, of this concentration.
+
+00:00:24.159 --> 00:00:25.400
+Watch both numbers.
+
+00:00:25.740 --> 00:00:30.238
+When the pH goes up, the concentration of H₃O⁺ goes down.
+
+00:00:30.658 --> 00:00:34.980
+More H₃O⁺ means a lower pH, because of the minus sign.
+
+00:00:36.150 --> 00:00:41.352
+This graph shows the concentration of H₃O⁺ at pH two, three and four.
+
+00:00:41.772 --> 00:00:46.630
+From pH two to pH three, the concentration becomes ten times smaller.
+
+00:00:46.970 --> 00:00:49.459
+From two to four, one hundred times smaller.
+
+00:00:50.629 --> 00:00:52.438
+From concentration to pH:
+
+00:00:52.658 --> 00:00:53.857
+use the definition.
+
+00:00:54.197 --> 00:00:58.357
+The concentration is two point zero times ten to the minus three.
+
+00:00:58.777 --> 00:01:01.380
+pH equals minus log of this number.
+
+00:01:01.720 --> 00:01:03.774
+The answer is two point seven zero.
+
+00:01:04.114 --> 00:01:06.405
+Give a pH to two decimal places.
+
+00:01:06.825 --> 00:01:08.673
+From pH to concentration:
+
+00:01:08.893 --> 00:01:11.009
+raise ten to the power minus pH.
+
+00:01:11.429 --> 00:01:18.929
+For pH four point seven four, that is one point eight times ten to the minus five moles per cubic decimetre.
+
+00:01:20.099 --> 00:01:22.886
+Water contains ions, even when it is pure.
+
+00:01:23.226 --> 00:01:26.086
+One water molecule gives a proton to another.
+
+00:01:26.506 --> 00:01:29.826
+This makes one H₃O⁺ and one OH⁻.
+
+00:01:30.246 --> 00:01:34.636
+The equilibrium constant is Kw, the ionic product of water.
+
+00:01:34.976 --> 00:01:40.392
+At twenty-five degrees Celsius it is one point zero times ten to the minus fourteen.
+
+00:01:41.562 --> 00:01:44.879
+Kw has this value in every solution in water.
+
+00:01:45.219 --> 00:01:47.914
+When one ion increases, the other decreases.
+
+00:01:48.254 --> 00:01:50.612
+Each step on this graph is a factor of ten.
+
+00:01:51.032 --> 00:01:53.755
+At pH three, H₃O⁺ is higher:
+
+00:01:53.975 --> 00:01:55.470
+the solution is acidic.
+
+00:01:55.890 --> 00:01:58.992
+At pH seven, both are ten to the minus seven:
+
+00:01:59.212 --> 00:01:59.867
+neutral.
+
+00:02:00.287 --> 00:02:03.097
+At pH eleven, OH⁻ is higher:
+
+00:02:03.317 --> 00:02:03.995
+basic.
+
+00:02:05.165 --> 00:02:10.228
+pOH is defined in the same way, with the concentration of OH⁻.
+
+00:02:10.648 --> 00:02:14.311
+At twenty-five degrees, pH plus pOH is fourteen.
+
+00:02:14.651 --> 00:02:16.227
+This comes from Kw:
+
+00:02:16.447 --> 00:02:19.256
+the two powers of ten add up to minus fourteen.
+
+00:02:19.676 --> 00:02:22.749
+Use it when you know the concentration of OH⁻.
+
+00:02:23.089 --> 00:02:23.792
+Example:
+
+00:02:24.012 --> 00:02:26.579
+one point zero times ten to the minus two.
+
+00:02:26.999 --> 00:02:32.024
+pOH is two point zero zero, so the pH is twelve point zero zero.
+
+00:02:33.194 --> 00:02:35.638
+Neutral does not always mean pH seven.
+
+00:02:36.058 --> 00:02:38.506
+The self-ionisation of water takes in heat.
+
+00:02:38.846 --> 00:02:43.932
+So at a higher temperature the equilibrium shifts to the right, and Kw increases.
+
+00:02:44.272 --> 00:02:47.945
+At fifty degrees, pure water has a pH of six point six.
+
+00:02:48.365 --> 00:02:51.783
+It is still neutral, because both concentrations are equal.
+
+00:02:52.123 --> 00:02:55.529
+pH seven is neutral only at twenty-five degrees.
+
+00:02:56.699 --> 00:02:57.750
+Exam question.
+
+00:02:58.090 --> 00:03:02.548
+A solution has a pH of eight point nine zero at twenty-five degrees.
+
+00:03:02.888 --> 00:03:06.815
+Find the concentrations of H₃O⁺ and OH⁻.
+
+00:03:07.155 --> 00:03:08.648
+Is it acidic or basic?
+
+00:03:09.068 --> 00:03:09.671
+First:
+
+00:03:09.891 --> 00:03:12.615
+ten to the power minus eight point nine zero.
+
+00:03:12.955 --> 00:03:16.005
+That is one point three times ten to the minus nine.
+
+00:03:16.425 --> 00:03:19.883
+For OH⁻, divide Kw by this value.
+
+00:03:20.223 --> 00:03:23.091
+Use the unrounded number, one point two six.
+
+00:03:23.431 --> 00:03:26.890
+The result is seven point nine times ten to the minus six.
+
+00:03:27.310 --> 00:03:31.862
+OH⁻ is higher than H₃O⁺, so the solution is basic.
+
+00:03:33.032 --> 00:03:33.701
+Remember.
+
+00:03:34.041 --> 00:03:38.199
+pH is minus log of the concentration of H₃O⁺.
+
+00:03:38.619 --> 00:03:41.027
+One pH unit is a factor of ten.
+
+00:03:41.447 --> 00:03:46.287
+The product of the two concentrations is Kw, in every solution in water.
+
+00:03:46.707 --> 00:03:50.319
+pH plus pOH is fourteen at twenty-five degrees.

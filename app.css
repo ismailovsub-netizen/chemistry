@@ -221,3 +221,4 @@ details p{padding-bottom:12px}
 .ks p{display:flex;justify-content:space-between;width:74%;margin:8px auto 0;font-weight:600}
 .est{display:grid;gap:8px;text-align:center;font-weight:600;font-size:1.08rem}.est s{color:var(--label-2)}
 @media (max-width:374px){.pin{padding-left:16px;padding-right:16px;font-size:1.08rem}}
+.vid{display:block;width:100%;max-width:440px;max-height:70vh;margin:14px auto;aspect-ratio:9/14;border-radius:18px;background:#100d1c}.vid~.btn+.btn{margin-top:10px}

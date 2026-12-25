@@ -5,6 +5,8 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));localStorage.se
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}};
 
 const LESSONS=UNITS.flatMap(u=>u.lessons.map(l=>({...l,u})));
+// Lessons with a video: v/<lesson id>.mp4, .vtt and .jpg. They stay on the web, outside the offline copy, because they are large.
+const VIDEOS={'f-moles':'5:00','a-def':'3:43','a-ph':'3:52','a-strength':'4:30','a-strong':'4:11','a-weak':'4:23','a-buffers':'4:04','a-titr':'5:02'};
 const ASK={};for(const l of LESSONS)for(const i of l.items)if(i.id)ASK[i.id]={...i,l};
 for(const c of CARDS)ASK[c.id]={...c,l:{u:UNITS.find(u=>u.id===c.u)}};
 const idsOf=u=>Object.keys(ASK).filter(id=>ASK[id].t!=='c'&&ASK[id].l.u.id===u);
@@ -78,7 +80,12 @@ const total=x=>x.p.reduce((n,p)=>n+p[1].length,0);
 
 const unitPage=u=>`<a class="back" href="#learn">Learn</a><h1 tabindex="-1">${u.name}</h1><p class="sec">${u.about}</p>
   <div class="list">${u.lessons.map(l=>row('l-'+l.id,fmt(l.title),minutes(l)+' min','',`<b class="tick${S.done[l.id]?' on':''}" ${S.done[l.id]?'role="img" aria-label="Done"':'aria-hidden="true"'}>${S.done[l.id]?'✓':''}</b>`)).join('')}</div>
+  ${u.lessons.some(l=>VIDEOS[l.id])?`<h2>Videos</h2><div class="list">${u.lessons.filter(l=>VIDEOS[l.id]).map(l=>row('v-'+l.id,fmt(l.title),VIDEOS[l.id])).join('')}</div>`:''}
   <a class="btn soft" href="#t-${u.id}">Practise this topic</a>`;
+const videoPage=l=>`<a class="back" href="#u-${l.u.id}">${l.u.name}</a><h1 tabindex="-1">${fmt(l.title)}</h1>
+  <video class="vid" controls playsinline preload="metadata" poster="v/${l.id}.jpg" src="v/${l.id}.mp4"><track kind="captions" srclang="en" label="English" src="v/${l.id}.vtt"></video>
+  <p class="note" id="vfail" role="status" hidden>The video did not load. It needs an internet connection.</p>
+  <a class="btn" href="#l-${l.id}">Start the lesson</a><a class="btn soft" href="v/${l.id}.mp4" download="${l.id}.mp4">Save the video for offline</a>`;
 const refPage=r=>`<a class="back" href="#lookup">Look up</a><h1 tabindex="-1">${r.title}</h1><div class="md">${blocks(r.b)}</div>`;
 
 // Search: every line of the reference pages is one entry, filed under the bold line above it.
@@ -129,7 +136,7 @@ function card(){
 }
 const body=it=>{
   const again=P.i>=P.n?'<p class="kick">Once more</p>':P.lesson||!it.l?'':`<p class="kick">${it.kind?it.kind+' · ':''}${it.l.u.name}</p>`;
-  if(it.t==='t'){const f=it.f&&FIG[it.f]();return `<h2>${fmt(it.h)}</h2><div class="md">${blocks(it.b)}</div>${f?`<div class="fig">${f.html||f}</div>`:''}`}
+  if(it.t==='t'){const f=it.f&&FIG[it.f]();return `<h2>${fmt(it.h)}</h2><div class="md">${blocks(it.b)}</div>${f?`<div class="fig">${f.html||f}</div>`:''}${P.lesson&&!P.i&&VIDEOS[P.lesson.id]?`<a class="btn soft" href="#v-${P.lesson.id}">Watch the video · ${VIDEOS[P.lesson.id]}</a>`:''}`}
   const q=`${again}<p class="qtext" id="q">${fmt(it.q)}</p>`;
   if(it.t==='q'){P.now.o=shuffle(it.o.map((x,i)=>i));return `${q}<div class="opts" role="group" aria-labelledby="q">${P.now.o.map(i=>`<button type="button" class="opt" data-act="opt" data-i="${i}"><span>${fmt(it.o[i])}</span></button>`).join('')}</div><div id="fb" role="status"></div>`}
   if(it.t==='n')return `${q}<form class="num"><input id="ans" inputmode="decimal" autocomplete="off" aria-labelledby="q" placeholder="Answer"><span>${fmt(it.u)}</span><button class="btn">Check</button></form><div id="fb" role="status"></div>`;
@@ -176,8 +183,10 @@ function route(){
   if(h==='mix'&&dueIds().length)return start({items:dueIds().slice(0,10).map(i=>ASK[i]),from:'practise'});
   if(h==='missed'&&missedIds().length)return start({items:shuffle(missedIds()).slice(0,10).map(i=>ASK[i]),from:'practise'});
   if(x)x.p.forEach((p,i)=>R[x.id+'.'+i]=null);
-  view.innerHTML=k==='u'&&u?unitPage(u):x?examPage(x):ref?refPage(ref):(PAGES[h]||(h==='mix'||h==='missed'?PAGES.practise:PAGES.learn))();
+  const vid=k==='v'&&VIDEOS[id]&&LESSONS.find(l=>l.id===id);
+  view.innerHTML=vid?videoPage(vid):k==='u'&&u?unitPage(u):x?examPage(x):ref?refPage(ref):(PAGES[h]||(h==='mix'||h==='missed'?PAGES.practise:PAGES.learn))();
   if(x)scoreBox(x);
+  if(vid)view.querySelector('video').onerror=()=>{$('#vfail').hidden=false};
   const tab=ref||h==='lookup'?'lookup':x||h==='exam'?'exam':/^(practise|mix|missed)$/.test(h)?'practise':'learn';
   document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   scrollTo(0,0);
