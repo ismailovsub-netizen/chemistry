@@ -53,10 +53,12 @@ const PAGES={
   exam(){
     const mock=EXAM.filter(x=>x.u==='m'),done=mock.filter(x=>S.x[x.id]!=null),mark=x=>S.x[x.id]!=null?`${S.x[x.id]} of ${total(x)}`:`${total(x)} marks`;
     return `<h1 tabindex="-1">Exam</h1>
+    <h2>Bac questions, step by step</h2><p class="sec">Same methods as each Bac paper from 2021 to 2026, with other substances and numbers. Every mark is one step.</p>
+    <div class="list">${EXAM.filter(x=>x.u==='b').map(x=>row(x.id,x.name,mark(x),fmt(x.title))).join('')}</div>
     <h2>Mock paper</h2><p class="sec">${done.length===mock.length?`Your total: ${mock.reduce((n,x)=>n+S.x[x.id],0)} of 100 marks.`:'100 marks in 3 hours, so about 45 minutes a question. All of it is on the topics in this app.'}</p>
     <div class="list">${mock.map((x,i)=>row(x.id,`Question ${i+1}`,mark(x),fmt(x.title))).join('')}</div>
     ${UNITS.map(u=>`<h2>${u.name}</h2><div class="list">${EXAM.filter(x=>x.u===u.id).map(x=>row(x.id,fmt(x.title),mark(x))).join('')}</div>`).join('')}
-    <p class="note">These questions were written for this app in the style of the Bac.</p>`;
+    <p class="note">All questions were written for this app. A1 is equilibrium, acids and bases. B1 is compounds with oxygen.</p>`;
   },
   lookup(){
     return `<h1 tabindex="-1">Look up</h1>
@@ -66,7 +68,8 @@ const PAGES={
   install(){
     return `<a class="back" href="#learn">Learn</a><h1 tabindex="-1">Put it on your home screen</h1>
     ${askInstall?'<div class="card"><p>Your phone can do this in one tap.</p><button class="btn" data-act="install">Install the app</button></div>':''}
-    <h2>iPhone or iPad</h2><div class="card md">${blocks('1. Open this page in **Safari**.\n2. Tap **Share**. If you do not see it, tap the three dots next to the address first.\n3. Scroll down and tap **Add to Home Screen**.\n4. Leave **Open as Web App** on and tap **Add**.')}</div>
+    <h2>iPhone with Safari</h2><div class="card md">${blocks('1. Open this page in **Safari**.\n2. Tap **Share**. If you do not see it, tap the three dots next to the address first.\n3. Scroll down and tap **Add to Home Screen**.\n4. Leave **Open as Web App** on and tap **Add**.')}</div>
+    <h2>iPhone with Chrome</h2><div class="card md">${blocks('1. Open this page in **Chrome**.\n2. Tap the **Share** icon in the address bar.\n3. Tap **Add to Home Screen**, then **Add**.')}</div>
     <h2>Android</h2><div class="card md">${blocks('1. Open this page in **Chrome**.\n2. Tap the menu with three dots.\n3. Tap **Add to Home screen**, then **Install**.')}</div>
     <p class="note">Your progress is kept on this phone only. On an iPhone the home-screen app starts with its own progress, so install it before you begin.</p>`;
   }
@@ -96,12 +99,12 @@ function search(q){
 // Mark scheme shown one mark at a time. R[key] = {n: how many are open, on: which ones you had}
 const R={};
 const scheme=(key,marks)=>{const r=R[key]||(R[key]={n:0,on:{}});return `<div class="scheme" data-key="${key}">${r.n?`<div class="marks">${marks.slice(0,r.n).map((m,i)=>`<button type="button" class="mark" data-act="had" data-i="${i}" aria-pressed="${!!r.on[i]}"><span class="tick${r.on[i]?' on':''}" aria-hidden="true">${r.on[i]?'✓':''}</span><span>${fmt(m)}</span></button>`).join('')}</div>`:''}
-  ${r.n<marks.length?`<button type="button" class="btn soft" data-act="reveal" style="margin-top:${r.n?10:0}px">${r.n?'Show next mark':'Show the first mark'}</button>`:''}</div>`};
+  ${r.n<marks.length?`<button type="button" class="btn soft" data-act="reveal" style="margin-top:${r.n?10:0}px">${r.n?'Show the next step':'Show the first step'}</button>`:''}</div>`};
 const had=(key,marks)=>marks.filter((m,i)=>(R[key]?.on||{})[i]).length;
 
-const examPage=x=>`<a class="back" href="#exam">Exam</a><h1 tabindex="-1">${fmt(x.title)}</h1><div class="card"><p>${fmt(x.intro)}</p></div>
-  <p class="note">Write each answer on paper first. Then open the marks one by one and tick the ones you had.</p>
-  ${x.p.map((p,i)=>`${p[2]?`<div class="card"><p>${fmt(p[2])}</p></div>`:''}<div class="card"><p class="kick">${'abcdefghijkl'[i]}) ${plural(p[1].length,'mark')}</p><h3>${fmt(p[0])}</h3>${scheme(x.id+'.'+i,p[1])}</div>`).join('')}
+const examPage=x=>`<a class="back" href="#exam">Exam</a>${x.name?`<p class="src">Based on Bac ${x.name.replace(' · ',', question ')}</p>`:''}<h1 tabindex="-1">${fmt(x.title)}</h1><div class="card"><p>${fmt(x.intro)}</p></div>
+  <p class="note">Write each answer on paper first. Then open the steps one by one and tick the ones you had.</p>
+  ${x.p.map((p,i)=>`${p[2]?`<div class="card"><p>${fmt(p[2])}</p></div>`:''}<div class="card"><p class="kick">${'abcdefghijklmn'[i]}) ${plural(p[1].length,'mark')}</p><h3>${fmt(p[0])}</h3>${p[3]?`<details><summary>How to start</summary><p>${fmt(p[3])}</p></details>`:''}${scheme(x.id+'.'+i,p[1])}</div>`).join('')}
   <div class="card" id="score" role="status"></div>`;
 const scoreBox=x=>{const n=x.p.reduce((s,p,i)=>s+had(x.id+'.'+i,p[1]),0),open=x.p.every((p,i)=>R[x.id+'.'+i].n===p[1].length);if(open){S.x[x.id]=n;save()}
   $('#score').innerHTML=`<h2>${n} of ${total(x)} marks</h2><p class="sec">${open?(n===total(x)?'Full marks.':'Read the marks you missed again, then try it once more another day.'):'Open every mark to save your score.'}</p>`};

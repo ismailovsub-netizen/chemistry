@@ -136,6 +136,161 @@ const EXAM=[
  ['Ethanoic acid and propan-1-ol cannot make a polyester. What kind of molecules can, and what is this type of polymerisation called?',['One with two COOH groups and one with two OH groups, so that the chain can grow at both ends.','Condensation polymerisation: each link loses one H_2O.']]]}
 ];
 
+// One set for each Bac question A1 and B1, 2021 to 2026. Same methods and order, own substances, numbers and wording.
+// p: [question, one step per mark, text to read before it, how to start]. Never change an id: saved scores depend on it.
+const BAC=(id,name,title,intro,p)=>EXAM.push({u:'b',id,name,title,intro,p});
+
+BAC('x-b21a','2021 · A1','Weak acid, strong acid, buffer','Benzoic acid, C_6H_5COOH, is a weak acid with pK_a = 4.20. All solutions are at 25 °C.',[
+ ['Define a weak acid.',['An acid that only partially ionises in water.'],,'Weak describes the fraction that ionises, not the concentration.'],
+ ['Write the equation of benzoic acid with water. Give both conjugate pairs.',['C_6H_5COOH + H_2O <=> C_6H_5COO^- + H_3O^+','C_6H_5COOH/C_6H_5COO^-','H_3O^+/H_2O'],,'Move one H^+ from the acid to water. Weak acid, so use <=>.'],
+ ['Calculate the pH of 0.0500 mol dm^{-3} benzoic acid.',['K_a = 10^{-4.20} = 6.31 × 10^{-5}. [A^-] = [H_3O^+] and [HA] ≈ 0.0500, so [H_3O^+]^2 = K_a × 0.0500','[H_3O^+] = √{6.31 × 10^{-5} × 0.0500} = 1.78 × 10^{-3} mol dm^{-3}','pH = −log(1.78 × 10^{-3}) = 2.75. Check: 3.6 % of 0.0500, below 5 %.'],,'Weak acid with known pK_a and c: use the K_a expression with two approximations.'],
+ ['0.0126 mol dm^{-3} HClO_4 has pH 1.90. Show that HClO_4 is a strong acid.',['[H_3O^+] = 10^{-1.90} = 0.0126 mol dm^{-3}','This equals the concentration of the acid, so it is fully ionised: a strong acid.'],,'Compare [H_3O^+] with the concentration of the acid.'],
+ ['Bond energies in kJ mol^{-1}: O–H 463, S–H 367, Se–H 317. Arrange H_2O, H_2S and H_2Se by decreasing acid strength and explain.',['H_2Se > H_2S > H_2O','The lower the bond energy, the more easily the bond breaks and H^+ is released.'],,'To act as an acid, the molecule must break its bond to H.'],
+ ['NH_3 boils at −33 °C and PH_3 at −88 °C. Explain.',['N is much more electronegative than P, so N–H is more polar than P–H.','NH_3 molecules form hydrogen bonds.','PH_3 has only weaker dipole–dipole and London forces, so less energy is needed to separate its molecules.'],,'Compare the forces between the molecules, not the bonds inside them.'],
+ ['Define a buffer solution.',['A solution that resists large changes in pH','when small quantities of a strong acid or strong base are added.']],
+ ['7.21 g of C_6H_5COONa (M = 144.11) and 3.05 g of C_6H_5COOH (M = 122.13) are dissolved to make 1.00 dm^3. Calculate the pH.',['n(C_6H_5COO^-) = {7.21//144.11} = 0.0500 mol','n(C_6H_5COOH) = {3.05//122.13} = 0.0250 mol','pH = pK_a + log {n(base)//n(acid)} = 4.20 + log {0.0500//0.0250}','pH = 4.20 + 0.30 = 4.50'],,'Find the moles of base and acid first. Both are in the same volume, so use moles.'],
+ ['Explain with an equation why a solution of sodium benzoate is basic.',['C_6H_5COO^- + H_2O <=> C_6H_5COOH + OH^-'],,'Na^+ does not react. Look at the other ion.'],
+ ['Which acid is stronger, 2-fluorobutanoic acid or 4-fluorobutanoic acid? Explain.',['F is very electronegative (−I). In 2-fluorobutanoic acid it is next to the COOH and strongly stabilises the anion: this is the stronger acid.','In 4-fluorobutanoic acid F is far from the COOH, so its effect is weak.'],,'The −I effect decreases with distance.']]);
+
+BAC('x-b21b','2021 · B1','A sugar acid, a phenol and a polyester','Compound S is OHC–CH(OH)–CH(OH)–COOH.',[
+ ['Name the three different oxygen-containing groups in S.',['Aldehyde group, –CHO','Hydroxyl group, –OH','Carboxyl group, –COOH']],
+ ['Which carbon atoms of S are asymmetric?',['Carbons 2 and 3: each carries H, OH and two different chain ends. Carbons 1 and 4 have a C=O.'],,'An asymmetric carbon has four different groups.'],
+ ['S is warmed with Fehling’s solution. What do you see?',['A brick-red precipitate (Cu_2O).']],
+ ['Write the half-equation for the oxidation of R–CHO in alkaline solution.',['R–CHO and OH^- on the left, R–COO^-, H_2O and e^- on the right','R–CHO + 3OH^- -> R–COO^- + 2H_2O + 2e^-'],,'The carbon goes from +I to +III, so 2e^- are lost. Balance the charge with OH^-, then H with H_2O.'],
+ ['What is the hybridisation of the carbon atoms in a benzene ring? Explain.',['sp^2: each carbon is bonded to three atoms in a flat triangle, with angles of 120°.']],
+ ['A non-polar medicine is joined to S in the liver. Why does it then dissolve better in urine?',['S has many –OH groups and a –COOH, which form hydrogen bonds with water.','The new molecule is more polar and so more soluble in water.'],,'Link structure, forces and solubility.'],
+ ['4-Methylphenol, CH_3C_6H_4OH, is a weak acid. Write its equation with water.',['CH_3C_6H_4OH + H_2O <=> CH_3C_6H_4O^- + H_3O^+'],,'The H that leaves is the one on O.'],
+ ['Phenylmethanol, C_6H_5CH_2OH (M = 108), and ethylbenzene, C_6H_5C_2H_5 (M = 106): which boils higher? Explain.',['Phenylmethanol.','Its –OH group forms hydrogen bonds. Ethylbenzene has only London dispersion forces.'],,'The masses are almost equal, so the type of force decides.'],
+ ['A polyester has the unit –CO–(CH_2)_4–CO–^*O–CH_2–CH_2–^*O–. Give the two monomers and show where ^*O goes.',['HOOC–(CH_2)_4–COOH','HO–CH_2–CH_2–OH','Both ^*O atoms stay in the diol, because the bond between C=O and ^*O breaks.'],,'Break each bond between C=O and O. Add –OH to C=O and –H to O.']]);
+
+BAC('x-b22a','2022 · A1','Carbon dioxide in a lake','CO_2 dissolves in a lake and forms carbonic acid, H_2CO_3. The pH falls from 8.20 to 7.90. Molar volume: 24.0 dm^3 mol^{-1}.',[
+ ['Define a Brønsted–Lowry acid.',['A proton (H^+) donor.']],
+ ['Calculate [H_3O^+] at pH 8.20.',['[H_3O^+] = 10^{-8.20} = 6.31 × 10^{-9} mol dm^{-3}']],
+ ['By what factor does [H_3O^+] increase when the pH falls to 7.90?',['[H_3O^+] = 10^{-7.90} = 1.26 × 10^{-8} mol dm^{-3}','{1.26 × 10^{-8}//6.31 × 10^{-9}} = 2.0'],,'Calculate both concentrations, then divide.'],
+ ['Carbonic acid is diprotic. Write both ionisation steps.',['H_2CO_3 + H_2O <=> HCO_3^- + H_3O^+','HCO_3^- + H_2O <=> CO_3^{2-} + H_3O^+'],,'One H^+ in each step.'],
+ ['Which of these is the weakest acid? Justify.',['HCO_3^-','It has the highest pK_a.'],'pK_a values: H_2CO_3 6.37, H_2PO_4^- 7.21, HCO_3^- 10.25, HF 3.17.'],
+ ['Write equations that show how H_2PO_4^-/HPO_4^{2-} acts as a buffer.',['Added base: H_2PO_4^- + OH^- -> HPO_4^{2-} + H_2O','Added acid: HPO_4^{2-} + H_3O^+ -> H_2PO_4^- + H_2O'],,'Put the added OH^- or H_3O^+ on the left.'],
+ ['Which pair of the list is the best buffer at pH 7.0? Justify.',['A buffer works at pH = pK_a ± 1.','For H_2PO_4^-/HPO_4^{2-} this is 6.21 to 8.21, which contains 7.0, and 7.21 is the closest pK_a.'],,'H_2CO_3/HCO_3^- (5.37 to 7.37) also contains 7.0, so compare which pK_a is closest.'],
+ ['The pH falls. Explain what happens to [CO_3^{2-}].',['[H_3O^+] increases.','H_3O^+ is a product, so the second equilibrium shifts left and [CO_3^{2-}] decreases.'],,'Name the change, the direction, then the result.'],
+ ['Shells form by Ca^{2+} + CO_3^{2-} <=> CaCO_3(s). What does the lower pH do to them?',['[CO_3^{2-}] is lower.','The equilibrium shifts left: less CaCO_3 forms, or some dissolves.']],
+ ['Write the equation for magnesium carbonate with hydrochloric acid.',['Correct formulae: MgCO_3, HCl, MgCl_2, H_2O, CO_2','MgCO_3 + 2HCl -> MgCl_2 + H_2O + CO_2'],,'Acid + carbonate give salt + water + CO_2.'],
+ ['What volume of CO_2 does 0.843 g of MgCO_3 (M = 84.31) give?',['n = {0.843//84.31} = 0.0100 mol, ratio 1 : 1','V = 0.0100 × 24.0 = 0.240 dm^3']]]);
+
+BAC('x-b22b','2022 · B1','A molecule with C=C and C=O','Cinnamaldehyde is C_6H_5–CH=CH–CHO. Its molecules are flat and mostly non-polar.',[
+ ['Why does cinnamaldehyde dissolve in fat?',['Its molecule is mostly a non-polar hydrocarbon part, like the chains of a fat.']],
+ ['Air changes –CHO into –COOH. Is this oxidation or reduction? Use oxidation numbers.',['The carbon gains a bond to O: oxidation.','–CHO: −1 + 2 = +I. –COOH: +2 + 1 = +III. Two electrons are lost.'],,'Count the bonds of this carbon: H −1, O +1, C 0.'],
+ ['Hydrogen changes –CHO into –CH_2OH. Do the same for this reaction.',['The carbon gains H: reduction.','–CHO: +I. –CH_2OH: −2 + 1 = −I. Two electrons are gained.']],
+ ['Why does the reaction with H_2 give a mixture of products?',['H_2 can also add to the C=C bond.']],
+ ['An ester of cinnamyl alcohol is hydrolysed. What forms besides the alcohol?',['A carboxylic acid.'],,'Ester + water give acid + alcohol.'],
+ ['Cinnamaldehyde has a cis and a trans form. Explain why.',['There is no free rotation about C=C.','Rotation would break the π bond, the sideways overlap of two p orbitals.']],
+ ['Does it have optical isomers? Explain.',['No.','No carbon atom has four different groups: all its carbons have double bonds or belong to the ring.']],
+ ['Squalene (M = 410.7) has six C=C bonds. What mass of H_2 saturates 2.05 g?',['n(squalene) = {2.05//410.7} = 4.99 × 10^{-3} mol','n(H_2) = 6 × 4.99 × 10^{-3} = 2.99 × 10^{-2} mol','m(H_2) = 2.99 × 10^{-2} × 2.02 = 6.05 × 10^{-2} g'],,'One H_2 for each C=C.']]);
+
+BAC('x-b23a','2023 · A1','Ammonia: titration and buffers','20.0 cm^3 of an ammonia solution is titrated with 0.0500 mol dm^{-3} HCl. The curve shows V_E = 16.0 cm^3 and pH 9.2 at 8.0 cm^3.',[
+ ['Give the difference between a strong and a weak acid.',['Strong: fully ionises in water.','Weak: only partially ionises in water.']],
+ ['Write the equation of the strong acid HClO_4 with water.',['HClO_4 + H_2O -> ClO_4^- + H_3O^+'],,'Strong, so use ->.'],
+ ['Which of Na^+, HS^- and Cl^- is amphoteric? Explain.',['HS^-: it can become S^{2-} by losing H^+, or H_2S by gaining H^+.'],,'It needs an H to give and a negative charge to accept H^+.'],
+ ['Is a solution of CH_3NH_3Cl acidic, neutral or basic? Explain with an equation.',['Acidic. Cl^- does not react with water.','CH_3NH_3^+ + H_2O <=> CH_3NH_2 + H_3O^+'],,'Split the salt into ions. Which ion reacts with water?'],
+ ['A reaction has an endothermic forward direction. It is cooled. What happens to the equilibrium?',['Cooling favours the exothermic direction, which gives out heat.','This is the reverse direction, so it shifts left.']],
+ ['Write the equation of the titration.',['NH_3 + HCl -> NH_4^+ + Cl^-'],,'A titration reaction is complete: use ->.'],
+ ['Calculate the concentration of the ammonia solution.',['c = {0.0500 × 16.0//20.0} = 0.0400 mol dm^{-3}'],,'Ratio 1 : 1, so c_AV_A = c_BV_E.'],
+ ['Find pK_b of NH_3 from the curve.',['8.0 cm^3 is half of V_E, so pH = pK_a(NH_4^+) = 9.2','pK_b = 14.0 − 9.2 = 4.8'],,'Half-equivalence gives the pK_a of the conjugate acid.'],
+ ['The pH at equivalence is 5.4. Choose from methyl yellow (2.9 to 4.0), methyl red (4.4 to 6.2) and phenolphthalein (8.2 to 9.8). Justify.',['Methyl red.','Its range contains the pH at equivalence, 5.4.']],
+ ['CH_3COOH, CH_3COONa, NaOH and HCl solutions have equal concentrations. Give two ways to make 60 cm^3 of buffer with pH = pK_a.',['CH_3COOH + CH_3COONa','30 cm^3 of each (1 : 1)','CH_3COOH + NaOH (or CH_3COONa + HCl)','40 cm^3 + 20 cm^3 (2 : 1): half of the first substance is converted'],,'You need equal amounts of CH_3COOH and CH_3COO^- in the end.']]);
+
+BAC('x-b23b','2023 · B1','Aldehydes, dehydration and an ester','Aldehydes give many perfumes their smell. One of them, 2-methyloctanal, has a chain of 8 carbons with a CH_3 branch.',[
+ ['Give the molecular formula of 2-methyloctanal.',['C_9H_{18}O'],,'8 + 1 = 9 carbons, one C=O, no ring: C_nH_{2n}O.'],
+ ['Write the structural formula of pentanal.',['CH_3CH_2CH_2CH_2CHO'],,'Count the C of –CHO.'],
+ ['Give the structure and name of a ketone isomer of pentanal.',['CH_3COCH_2CH_2CH_3','Pentan-2-one (or pentan-3-one, C_2H_5COC_2H_5)'],,'Move the C=O inside the chain.'],
+ ['Which alcohol is oxidised to pentanal?',['Pentan-1-ol, a primary alcohol with 5 carbons.']],
+ ['Oxygen from the air oxidises propanal. Write the equation and name the product.',['Correct formulae: C_2H_5CHO, O_2 and C_2H_5COOH','2C_2H_5CHO + O_2 -> 2C_2H_5COOH','Propanoic acid'],,'Each aldehyde gains one O, so one O_2 oxidises two molecules.'],
+ ['Is 2-methyloctanal more or less soluble in water than pentanal? Explain.',['Its hydrophobic hydrocarbon part is longer.','Both have one polar C=O, so 2-methyloctanal is less soluble.']],
+ ['Order methanol, methoxymethane and water by increasing boiling point. Explain.',['methoxymethane < methanol < water','Water and methanol form hydrogen bonds.','Water forms more of them, because it has two O–H bonds.','Methoxymethane has no O–H, so it has only weaker dipole–dipole and London forces.'],,'First the type of force, then the number of hydrogen bonds.'],
+ ['Give conditions for changing propan-1-ol into propene.',['Concentrated H_2SO_4 at 170 °C, or hot Al_2O_3.']],
+ ['Write the equation.',['CH_3CH_2CH_2OH -> CH_3CH=CH_2 + H_2O']],
+ ['Describe the E2 mechanism.',['A lone pair on O takes H^+: –OH becomes –OH_2^+.','In one step, H^+ leaves the neighbouring carbon, C=C forms and H_2O leaves.'],,'–OH is a poor leaving group, so protonate it first.'],
+ ['Why is the mechanism not E1?',['E1 needs a carbocation. Here it would be primary, which is too unstable.','In E2 everything happens in one step, so no carbocation forms.']],
+ ['Write the equation for ethanoic acid with propan-2-ol.',['CH_3COOH + CH_3CH(OH)CH_3 on the left','<=> CH_3COOCH(CH_3)_2 + H_2O'],,'The ester O is bonded to carbon 2 of the alcohol.']]);
+
+BAC('x-b24a','2024 · A1','Metal hydroxides and salts in soil','Zn(OH)_2(s) <=> Zn^{2+}(aq) + 2OH^-(aq), K_c = 3.0 × 10^{-17} at 25 °C.',[
+ ['Write the expression for K_c.',['K_c = [Zn^{2+}][OH^-]^2'],,'Leave out the solid.'],
+ ['State Le Chatelier’s principle.',['When a system at equilibrium is disturbed, the position of equilibrium shifts','so as to counteract the effect of the disturbance.']],
+ ['The pH of the soil rises. What happens to [Zn^{2+}]?',['[OH^-] increases.','The equilibrium shifts left, so [Zn^{2+}] decreases.']],
+ ['Calculate [Zn^{2+}] at pH 8.50.',['pOH = 14.00 − 8.50 = 5.50, so [OH^-] = 10^{-5.50} = 3.16 × 10^{-6} mol dm^{-3}','[Zn^{2+}] = {3.0 × 10^{-17}//(3.16 × 10^{-6})^2} = 3.0 × 10^{-6} mol dm^{-3}'],,'Find [OH^-] from the pH, then rearrange K_c.'],
+ ['(1) BaCO_3(s) <=> Ba^{2+} + CO_3^{2-}, K_1 = 2.6 × 10^{-9}. (2) CO_3^{2-} + H_2O <=> HCO_3^- + OH^-, K_2 = 1.8 × 10^{-4}. Find K for BaCO_3(s) + H_2O <=> Ba^{2+} + HCO_3^- + OH^-.',['The sum of (1) and (2) gives this equation, so K = K_1 × K_2','K = 2.6 × 10^{-9} × 1.8 × 10^{-4} = 4.7 × 10^{-13}'],,'Adding equations multiplies the constants.'],
+ ['Does this rock make water acidic or basic? Explain.',['Basic.','CO_3^{2-} reacts with water and forms OH^-.']],
+ ['Explain how HPO_4^{2-} helps soil to resist a change in pH.',['It reacts with added acid: HPO_4^{2-} + H_3O^+ -> H_2PO_4^- + H_2O','It reacts with added base: HPO_4^{2-} + OH^- -> PO_4^{3-} + H_2O']],
+ ['NH_4Cl is added to pure water. What happens to the pH? Explain.',['The pH falls.','NH_4^+ + H_2O <=> NH_3 + H_3O^+'],,'Cl^- does not react. NH_4^+ is a weak acid.'],
+ ['Define a weak base.',['A base that accepts protons only to a small extent in water.']],
+ ['A sodium fluoride solution has pH 8.10. K_b(F^-) = 1.5 × 10^{-11}. Calculate [F^-].',['pOH = 5.90, so [OH^-] = 10^{-5.90} = 1.26 × 10^{-6} mol dm^{-3}','[F^-] = {[OH^-]^2//K_b} = {(1.26 × 10^{-6})^2//1.5 × 10^{-11}} = 0.106 mol dm^{-3}'],,'[HF] = [OH^-], so K_b = {[OH^-]^2//[F^-]}.'],
+ ['500 cm^3 of this solution was made from 25.0 g of a powder. Calculate the mass of NaF (M = 41.99) in 1.00 kg of powder.',['n = 0.106 × 0.500 = 0.0530 mol, so m = 0.0530 × 41.99 = 2.23 g in 25.0 g','{2.23 × 1000//25.0} = 89 g'],,'Find the mass in the sample, then scale to 1000 g.']]);
+
+BAC('x-b24b','2024 · B1','Halogenoalkane, alcohols and an ester','1-Chlorobutane reacts with NaOH(aq) to give butan-1-ol.',[
+ ['Define a nucleophile.',['A negatively charged ion or neutral molecule that donates a pair of electrons to form a covalent bond.']],
+ ['Why does OH^- attack the carbon bonded to Cl?',['OH^- is negative and has lone pairs. This carbon is δ+, because Cl is more electronegative.']],
+ ['Write the equation.',['CH_3CH_2CH_2CH_2Cl + OH^- -> CH_3CH_2CH_2CH_2OH + Cl^-']],
+ ['Name the mechanism and justify it.',['Nucleophilic substitution, S_N2.','The carbon is primary: a primary carbocation is too unstable for S_N1.','Two species collide in the only step: OH^- bonds while Cl^- leaves.'],,'Look at the class of the carbon bonded to Cl.'],
+ ['Where do the two curly arrows start and end?',['From a lone pair on O of OH^- to the carbon bonded to Cl.','From the C–Cl bond to Cl.'],,'Arrows start at electrons.'],
+ ['Why can 2-chlorobutane also react by S_N1?',['It gives a secondary carbocation, which two alkyl groups (+I) stabilise.','So the step in which Cl^- leaves first is also possible.']],
+ ['Give the structures of pentan-2-ol and its oxidation product.',['CH_3CH(OH)CH_2CH_2CH_3','CH_3COCH_2CH_2CH_3'],,'Secondary alcohol gives a ketone.'],
+ ['Why does pentan-2-one need a number, but butanone not?',['In pentanone the C=O can be on carbon 2 or 3. In butanone both inner carbons count as carbon 2.']],
+ ['Write the half-equation for propanal in alkaline solution.',['Correct formulae: C_2H_5CHO, OH^-, C_2H_5COO^-, H_2O, e^-','C_2H_5CHO + 3OH^- -> C_2H_5COO^- + 2H_2O + 2e^-'],,'Product in alkali: the carboxylate ion.'],
+ ['A student lists boiling points: propanone 56 °C, butanone 80 °C, pentan-2-one 80 °C, hexan-2-one 128 °C. Which value is wrong? Explain.',['Pentan-2-one.','It is the same as butanone, but one more CH_2 gives stronger London forces.','The steps are +24, 0 and +48 °C. They should be similar. (The real value is 102 °C.)'],,'Compare the step for each extra CH_2.'],
+ ['Name the ester from C_4H_9OH (butan-1-ol) and C_2H_5COOH.',['Butyl propanoate'],,'Alcohol first. Count the C of COOH.'],
+ ['A method says: “Warm a little acid with some alcohol and sulfuric acid.” Give two improvements.',['Give exact volumes, with a 1 : 1 mole ratio of acid and alcohol.','Give the temperature of the water bath and the heating time.']]]);
+
+BAC('x-b25a','2025 · A1','Lactic acid and a gas equilibrium','A 0.150 mol dm^{-3} solution of lactic acid, HA, has pH 2.34 at 25 °C.',[
+ ['Define a weak acid.',['A substance that donates protons only to a small extent,','so it is partially ionised in aqueous solution.']],
+ ['Give both conjugate pairs in HA + H_2O <=> A^- + H_3O^+.',['HA/A^-','H_3O^+/H_2O']],
+ ['Show that K_a is about 1.4 × 10^{-4}.',['[H_3O^+] = 10^{-2.34} = 4.57 × 10^{-3} mol dm^{-3}','[A^-] = [H_3O^+] = 4.57 × 10^{-3} mol dm^{-3}','K_a = {(4.57 × 10^{-3})^2//0.150} = 1.39 × 10^{-4}'],,'The answer is printed, so show every step and give one more figure.'],
+ ['Calculate the pH of 0.300 mol dm^{-3} NaOH.',['Strong base: [OH^-] = 0.300 mol dm^{-3}, pOH = −log 0.300 = 0.52','pH = 14.00 − 0.52 = 13.48']],
+ ['10.0 cm^3 of 0.300 mol dm^{-3} NaOH is added to 20.0 cm^3 of 0.300 mol dm^{-3} HA. Show that pH = pK_a.',['n(HA) = 6.00 × 10^{-3} mol and n(OH^-) = 3.00 × 10^{-3} mol, so half of HA reacts: half-equivalence.','n(HA) left = n(A^-) = 3.00 × 10^{-3} mol, so pH = pK_a + log 1 = pK_a'],,'Compare the moles of HA and OH^-.'],
+ ['Choose an indicator for this titration: methyl orange (3.1 to 4.4), bromothymol blue (6.0 to 7.6) or phenolphthalein (8.2 to 9.8). Justify.',['Phenolphthalein.','At equivalence the flask holds A^-, a weak base, so the pH is above 7 and in its range.']],
+ ['Write K_c for 2ICl(g) <=> I_2(g) + Cl_2(g).',['K_c = {[I_2][Cl_2]//[ICl]^2}'],'Another equilibrium, in a 1.00 dm^3 container: [ICl] falls from 1.40 to 1.00 mol dm^{-3} and then stays constant.'],
+ ['Calculate the concentrations of I_2 and Cl_2 at equilibrium.',['ICl that reacted: 1.40 − 1.00 = 0.40 mol dm^{-3}','2 ICl give 1 I_2 and 1 Cl_2','[I_2] = [Cl_2] = {0.40//2} = 0.20 mol dm^{-3}']],
+ ['Calculate K_c.',['K_c = {0.20 × 0.20//1.00^2} = 0.040']],
+ ['1.40 mol ICl is added. How does [I_2] change? Explain.',['It increases.','ICl is a reactant, so the equilibrium shifts right to use some of it up.']],
+ ['Calculate the new [ICl] at equilibrium.',['New start: [ICl] = 1.00 + 1.40 = 2.40, [I_2] = [Cl_2] = 0.20. Row E: 2.40 − 2x, 0.20 + x, 0.20 + x','{(0.20 + x)^2//(2.40 − 2x)^2} = 0.040, so {0.20 + x//2.40 − 2x} = 0.20','0.20 + x = 0.48 − 0.40x, x = 0.20, so [ICl] = 2.00 mol dm^{-3}'],,'Start the ICE table from what is in the container after the addition. Both sides are squares.']]);
+
+BAC('x-b25b','2025 · B1','Alcohols, cyanide and Tollens','This set uses ethanol, propanal, pentanedial and a few acids.',[
+ ['Give the structure and name of an isomer of butan-1-ol that is a secondary alcohol.',['CH_3CH(OH)CH_2CH_3','Butan-2-ol'],,'Same formula C_4H_{10}O. Move the OH.'],
+ ['Order methanol, ethanol and hydroxyethanoic acid, HOCH_2COOH, by increasing boiling point. Explain.',['methanol < ethanol < hydroxyethanoic acid','Ethanol has one more CH_2 than methanol, so stronger London forces.','Hydroxyethanoic acid has –OH and –COOH, so it forms more hydrogen bonds.']],
+ ['Write the half-equation for the oxidation of ethanol to ethanal.',['CH_3CH_2OH -> CH_3CHO','+ 2H^+ + 2e^- on the right'],,'Two H are lost, as 2H^+ and 2e^-.'],
+ ['Chloroethanoic acid has pK_a 2.86, ethanoic acid 4.74. Explain the difference.',['Cl is electronegative: −I effect.','It pulls electrons away from the carboxyl group.','The O–H bond is weaker and the anion more stable, so H^+ is released more easily.'],,'Name the effect, what it does, and the result.'],
+ ['Describe the mechanism of propanal with HCN.',['Arrow from the lone pair on C of CN^- to the C=O carbon.','Arrow from the C=O bond to O, giving O^-.','O^- takes H^+ from HCN: the product is CH_3CH_2CH(OH)CN.']],
+ ['Why is it called nucleophilic addition?',['Nucleophilic: CN^- donates an electron pair to the δ+ carbon.','Addition: H and CN are added to C=O and nothing leaves.']],
+ ['Pentanedial, OHC(CH_2)_3CHO, reacts with Tollens’ reagent. Pentane-2,4-dione does not. Explain.',['Pentanedial has aldehyde groups.','Ag^+ oxidises them to carboxylate groups.','The dione has only ketone groups, which this mild agent cannot oxidise.']],
+ ['What do you see in the tube with pentanedial?',['A silver mirror.']],
+ ['How many electrons does one molecule of pentanedial lose?',['4: each of the two CHO groups goes from +I to +III.']],
+ ['Write the full equation with Ag^+ in alkaline solution.',['OHC(CH_2)_3CHO + 4Ag^+ + 6OH^- -> ^-OOC(CH_2)_3COO^- + 4Ag + 4H_2O'],,'Multiply Ag^+ + e^- -> Ag by 4. Check the charge: −2 on both sides.']]);
+
+BAC('x-b26a','2026 · A1','A hand warmer with sodium ethanoate','2.00 g of a hand warmer is dissolved in water to make 250 cm^3 of solution. Its pH is 8.71. 25.0 cm^3 of it is titrated with 0.100 mol dm^{-3} HCl. V_E = 12.0 cm^3. M(CH_3COONa) = 82.04 g mol^{-1}.',[
+ ['CH_3COO^- + H_2O <=> CH_3COOH + OH^-. Give both conjugate pairs.',['CH_3COOH/CH_3COO^-','H_2O/OH^-'],,'Write the acid first in each pair.'],
+ ['Calculate [H_3O^+] and [OH^-] in the solution.',['[H_3O^+] = 10^{-8.71} = 1.95 × 10^{-9} mol dm^{-3}','[OH^-] = {1.0 × 10^{-14}//1.95 × 10^{-9}} = 5.1 × 10^{-6} mol dm^{-3}']],
+ ['Write the expression for K_b of CH_3COO^-.',['K_b = {[CH_3COOH][OH^-]//[CH_3COO^-]}'],,'Leave out water, the solvent.'],
+ ['HCl is added. Use Le Chatelier’s principle to explain what happens to this equilibrium.',['H_3O^+ from HCl removes OH^-, so [OH^-] decreases.','The equilibrium shifts right to replace OH^-, so [CH_3COO^-] decreases.']],
+ ['Write the equation of the titration.',['CH_3COO^- + H_3O^+ -> CH_3COOH + H_2O']],
+ ['Between 2 and 10 cm^3 the pH changes slowly. Explain.',['The flask holds both CH_3COOH and CH_3COO^-,','so it is a buffer solution.']],
+ ['What is the pH at 6.0 cm^3? pK_a(CH_3COOH) = 4.74.',['Half-equivalence: pH = pK_a = 4.74']],
+ ['Is the pH at equivalence above or below 7? Explain.',['Below 7.','The flask holds CH_3COOH, a weak acid.']],
+ ['The pH at equivalence is 3.1. Choose from methyl yellow (2.9 to 4.0), methyl red (4.4 to 6.2) and phenolphthalein (8.2 to 9.8). Justify.',['Methyl yellow.','Its range contains 3.1.']],
+ ['Calculate [CH_3COO^-] in the solution, then K_b.',['[CH_3COO^-] = {0.100 × 12.0//25.0} = 0.0480 mol dm^{-3}','K_b = {(5.1 × 10^{-6})^2//0.0480} = 5.4 × 10^{-10}'],,'[CH_3COOH] = [OH^-].'],
+ ['Calculate the percentage by mass of CH_3COONa in the hand warmer.',['n in 250 cm^3 = 0.0480 × 0.250 = 0.0120 mol','m = 0.0120 × 82.04 = 0.984 g','{0.984//2.00} × 100 % = 49.2 %'],,'Moles in the whole 250 cm^3, then mass, then percentage of 2.00 g.']]);
+
+BAC('x-b26b','2026 · B1','2-Bromobutane, oxidation and yield','2-Bromobutane, CH_3CHBrC_2H_5, reacts with OH^- and gives butan-2-ol.',[
+ ['What class of alcohol is butan-2-ol? Explain.',['Secondary: the C–OH carbon is bonded to two other carbons.']],
+ ['Name the type of mechanism.',['Nucleophilic substitution.']],
+ ['Describe the S_N2 mechanism for this reaction.',['A curly arrow goes from a lone pair on OH^- to the carbon, from the side opposite to Br.','Transition state in square brackets with a − charge: HO and Br on dashed bonds, on opposite sides.']],
+ ['Describe how to draw the two enantiomers of butan-2-ol.',['Central C with H, OH, CH_3 and C_2H_5 on two normal bonds, one wedge and one dashed bond.','Its mirror image: left and right swapped, the wedge still a wedge.']],
+ ['Give the structure of the carbocation in S_N1.',['CH_3–C^+H–C_2H_5, a flat secondary carbocation.']],
+ ['Why does S_N1 give both enantiomers in equal amounts?',['The carbocation is flat, so OH^- can attack from both sides.','Both sides are equally likely, so the ratio is 50 : 50.']],
+ ['Experiment gives the enantiomers in the ratio 75 : 25. What does this show?',['Both S_N1 and S_N2 take place.','S_N2 alone gives one enantiomer, S_N1 alone gives 50 : 50. This is between the two.']],
+ ['Butan-1-ol and hexan-2-ol react with a limited amount of acidified dichromate. Give the structure and name of each product.',['C_3H_7CHO','Butanal','CH_3COC_4H_9','Hexan-2-one'],,'Primary with a limited oxidising agent: aldehyde. Secondary: ketone.'],
+ ['Write the equation of butanal with Fehling’s solution. Reduction: 2Cu^{2+} + 2OH^- + 2e^- -> Cu_2O + H_2O.',['C_3H_7CHO + 3OH^- -> C_3H_7COO^- + 2H_2O + 2e^-','C_3H_7CHO + 2Cu^{2+} + 5OH^- -> C_3H_7COO^- + Cu_2O + 3H_2O'],,'Write the oxidation in alkali, then add the two half-equations.'],
+ ['What do you see with butanal? And with hexan-2-one?',['Butanal: a brick-red precipitate.','Hexan-2-one: the solution stays blue.','A ketone cannot be oxidised by Fehling’s solution.']],
+ ['Write the dehydration of ethanol above 170 °C.',['CH_3CH_2OH -> CH_2=CH_2','+ H_2O']],
+ ['6.10 g of benzoic acid (M = 122.13) gives 5.25 g of ethyl benzoate (M = 150.18), ratio 1 : 1. Calculate the percentage yield.',['n(acid) = {6.10//122.13} = 0.0499 mol, n(ester) = {5.25//150.18} = 0.0350 mol','{0.0350//0.0499} × 100 % = 70 %'],,'Compare moles, not grams.']]);
+
 const REF=[
 {id:'r-formulae',title:'Formula sheet',b:`
 **Amounts**

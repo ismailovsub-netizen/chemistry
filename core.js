@@ -1,7 +1,7 @@
 // Text markup, answer checking and the repetition schedule. No page access here, so it runs in the tests too.
 //
 // Markup inside a line:  H_2O  10^{-5}  {top//bottom}  √{x}  **bold**  ->  <=>
-// Markup by line:        "- " bullet, "1. " step, "= " equation (three spaces between two equations), "! " common mistake, "| a | b |" table (first row = header)
+// Markup by line:        "- " bullet, "1. " step, "= " equation (three spaces between two equations), "! " common mistake, "> Term :: meaning" definition, "~ Bac 2025, A1 a)" source of a worked solution, "| a | b |" table (first row = header)
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 function inline(s){
@@ -35,8 +35,10 @@ function blocks(text){
     const l=L[0];
     if(!l)L.shift();
     else if(/^- /.test(l))run(/^- /,'<ul>','</ul>',x=>`<li>${fmt(x)}</li>`);
-    else if(/^\d+\. /.test(l))run(/^\d+\. /,'<ol>','</ol>',x=>`<li>${fmt(x)}</li>`);
+    else if(/^\d+\. /.test(l))run(/^\d+\. /,`<ol start="${parseInt(l)}">`,'</ol>',x=>`<li>${fmt(x)}</li>`);
     else if(/^= /.test(l))o+=`<div class="eq">${L.shift().slice(2).split(/ {3,}/).map(x=>`<span>${fmt(x)}</span>`).join('')}</div>`;
+    else if(/^> /.test(l))run(/^> /,'<dl>','</dl>',x=>{const [a,b]=x.split(' :: ');return `<div><dt>${fmt(a)}</dt><dd>${fmt(b)}</dd></div>`});
+    else if(/^~ /.test(l))o+=`<p class="src">Based on ${fmt(L.shift().slice(2))}</p>`;
     else if(/^! /.test(l))o+=`<div class="tip"><b>Common mistake</b> ${fmt(L.shift().slice(2))}</div>`;
     else if(l[0]==='|'){let n=0;run(/^\|/,'<div class="tbl"><table>','</table></div>',x=>{const t=n++?'td':'th';return `<tr>${x.replace(/\|$/,'').split('|').map(c=>`<${t}>${fmt(c.trim())}</${t}>`).join('')}</tr>`})}
     else o+=`<p>${fmt(L.shift())}</p>`;
