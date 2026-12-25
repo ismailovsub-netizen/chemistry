@@ -6,7 +6,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave
 
 const LESSONS=UNITS.flatMap(u=>u.lessons.map(l=>({...l,u})));
 // Lessons with a video: v/<lesson id>.mp4, .vtt and .jpg. They stay on the web, outside the offline copy, because they are large.
-const VIDEOS={'f-ions':'3:52','f-moles':'5:00','f-equations':'4:16','f-maths':'4:03','f-bonds':'4:16','f-energy':'3:48','f-organic':'4:00','e-dynamic':'3:04','e-kc':'3:27','e-q':'3:29','e-ice':'4:10','e-chat':'3:25','e-yield':'3:02','e-prac':'3:18','a-def':'3:43','a-ph':'3:52','a-strength':'4:30','a-strong':'4:11','a-weak':'4:23','a-salts':'4:29','a-buffers':'4:04','a-titr':'5:02','a-points':'4:19','a-ind':'3:55','o-names':'3:11','o-phys':'3:09','o-acidbase':'3:13','o-optical':'3:16','o-sn1':'3:34','o-sn2':'3:27','o-halo':'2:31','o-dehyd':'2:55'};
+const VIDEOS={'f-ions':'3:52','f-moles':'5:00','f-equations':'4:16','f-maths':'4:03','f-bonds':'4:16','f-energy':'3:48','f-organic':'4:00','e-dynamic':'3:04','e-kc':'3:27','e-q':'3:29','e-ice':'4:10','e-chat':'3:25','e-yield':'3:02','e-prac':'3:18','a-def':'3:43','a-ph':'3:52','a-strength':'4:30','a-strong':'4:11','a-weak':'4:23','a-salts':'4:29','a-buffers':'4:04','a-titr':'5:02','a-points':'4:19','a-ind':'3:55','o-names':'3:11','o-phys':'3:09','o-acidbase':'3:13','o-optical':'3:16','o-sn1':'3:34','o-sn2':'3:27','o-halo':'2:31','o-dehyd':'2:55','o-oxid':'3:10','o-carbonyl':'3:21','o-redox':'2:58','o-acids':'3:02','o-esters':'2:52'};
 const ASK={};for(const l of LESSONS)for(const i of l.items)if(i.id)ASK[i.id]={...i,l};
 for(const c of CARDS)ASK[c.id]={...c,l:{u:UNITS.find(u=>u.id===c.u)}};
 const idsOf=u=>Object.keys(ASK).filter(id=>ASK[id].t!=='c'&&ASK[id].l.u.id===u);
