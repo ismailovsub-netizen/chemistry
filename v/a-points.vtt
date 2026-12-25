@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.390
+The pH at any point of a titration.
+
+00:00:02.730 --> 00:00:07.095
+You will learn what is in the flask at each moment, and which formula to use there.
+
+00:00:09.594 --> 00:00:11.824
+A weak acid, HA, is in the flask.
+
+00:00:12.164 --> 00:00:13.865
+You add sodium hydroxide.
+
+00:00:14.205 --> 00:00:15.639
+The method has four steps.
+
+00:00:16.059 --> 00:00:16.642
+One:
+
+00:00:16.862 --> 00:00:20.838
+calculate the moles of acid, and the moles of base that you have added.
+
+00:00:21.258 --> 00:00:21.789
+Two:
+
+00:00:22.009 --> 00:00:23.441
+the reaction is complete.
+
+00:00:23.781 --> 00:00:27.934
+Subtract to find how much is left, and how much a minus has formed.
+
+00:00:28.354 --> 00:00:28.947
+Three:
+
+00:00:29.167 --> 00:00:31.772
+look at what is in the flask, and choose the formula.
+
+00:00:32.192 --> 00:00:32.744
+Four:
+
+00:00:32.964 --> 00:00:36.350
+if you need a concentration, divide by the total volume.
+
+00:00:37.520 --> 00:00:41.484
+This is the curve for twenty cubic centimetres of ethanoic acid.
+
+00:00:41.824 --> 00:00:44.856
+Both solutions are zero point one zero zero.
+
+00:00:45.276 --> 00:00:47.154
+At the start there is only HA.
+
+00:00:47.494 --> 00:00:48.696
+It is a weak acid:
+
+00:00:48.916 --> 00:00:51.104
+use the square root of Ka times c.
+
+00:00:51.524 --> 00:00:54.271
+Before equivalence there is HA and A⁻:
+
+00:00:54.491 --> 00:00:55.190
+a buffer.
+
+00:00:55.530 --> 00:00:56.937
+Use the buffer equation.
+
+00:00:57.357 --> 00:01:00.330
+At equivalence there is only A⁻, a weak base.
+
+00:01:00.670 --> 00:01:02.894
+Use the square root of Kb times c.
+
+00:01:03.314 --> 00:01:06.578
+After equivalence there is an excess of OH⁻.
+
+00:01:06.918 --> 00:01:10.705
+It decides the pH, because A⁻ is a much weaker base.
+
+00:01:11.875 --> 00:01:12.803
+Take the start:
+
+00:01:13.023 --> 00:01:18.623
+the flask contains two point zero times ten to the minus three moles of ethanoic acid.
+
+00:01:19.043 --> 00:01:25.648
+Now add five point zero cubic centimetres of sodium hydroxide, zero point one zero zero.
+
+00:01:25.988 --> 00:01:29.720
+That is five point zero times ten to the minus four moles.
+
+00:01:30.140 --> 00:01:34.787
+OH⁻ uses up HA, and the same amount of a minus forms.
+
+00:01:35.127 --> 00:01:41.449
+One point five is left, and zero point five has formed, in units of ten to the minus three moles.
+
+00:01:41.869 --> 00:01:43.703
+Put these into the buffer equation.
+
+00:01:44.043 --> 00:01:47.980
+The pH is four point seven four minus zero point four eight:
+
+00:01:48.200 --> 00:01:49.500
+four point two six.
+
+00:01:50.670 --> 00:01:56.200
+After twenty point zero cubic centimetres of base, all of the acid has become A⁻.
+
+00:01:56.620 --> 00:01:58.255
+Now you need a concentration.
+
+00:01:58.595 --> 00:02:00.854
+The total volume is twenty plus twenty:
+
+00:02:01.074 --> 00:02:03.420
+forty point zero cubic centimetres.
+
+00:02:03.840 --> 00:02:08.693
+So the concentration of A⁻ is zero point zero five zero zero.
+
+00:02:09.113 --> 00:02:11.249
+Kb is Kw over Ka:
+
+00:02:11.469 --> 00:02:14.054
+five point six times ten to the minus ten.
+
+00:02:14.474 --> 00:02:16.690
+Take the square root of Kb times c.
+
+00:02:17.030 --> 00:02:21.530
+pOH is five point two eight, so the pH is eight point seven two.
+
+00:02:22.700 --> 00:02:26.223
+Add thirty point zero cubic centimetres of base in total.
+
+00:02:26.563 --> 00:02:30.941
+There is no acid left, so the extra OH⁻ stays in the solution.
+
+00:02:31.361 --> 00:02:33.675
+Three point zero minus two point zero:
+
+00:02:33.895 --> 00:02:38.372
+one point zero times ten to the minus three moles of OH⁻.
+
+00:02:38.792 --> 00:02:42.943
+Divide by the total volume, fifty point zero cubic centimetres.
+
+00:02:43.283 --> 00:02:46.866
+The concentration is zero point zero two zero zero.
+
+00:02:47.286 --> 00:02:52.209
+pOH is one point seven zero, and the pH is twelve point three zero.
+
+00:02:53.379 --> 00:02:55.071
+All the results lie on the curve.
+
+00:02:55.411 --> 00:02:56.924
+Five cubic centimetres:
+
+00:02:57.144 --> 00:02:58.444
+four point two six.
+
+00:02:58.784 --> 00:02:59.488
+Twenty:
+
+00:02:59.708 --> 00:03:00.976
+eight point seven two.
+
+00:03:01.316 --> 00:03:01.925
+Thirty:
+
+00:03:02.145 --> 00:03:03.506
+twelve point three zero.
+
+00:03:04.676 --> 00:03:07.020
+Do not use the volume of the acid only.
+
+00:03:07.440 --> 00:03:09.136
+The base also adds water.
+
+00:03:09.476 --> 00:03:11.836
+Divide by the total volume in the flask.
+
+00:03:12.256 --> 00:03:14.532
+In the buffer equation you can use moles.
+
+00:03:14.872 --> 00:03:18.040
+Both are divided by the same volume, so it cancels.
+
+00:03:19.210 --> 00:03:20.261
+Exam question.
+
+00:03:20.601 --> 00:03:29.604
+Twelve point five cubic centimetres of sodium hydroxide is added to twenty-five point zero cubic centimetres of a weak acid.
+
+00:03:29.944 --> 00:03:33.391
+Both concentrations are zero point two zero zero.
+
+00:03:33.731 --> 00:03:35.879
+Show that the pH equals pKa.
+
+00:03:36.299 --> 00:03:37.891
+Moles of acid at the start:
+
+00:03:38.111 --> 00:03:41.472
+five point zero zero times ten to the minus three.
+
+00:03:41.892 --> 00:03:43.205
+Moles of base added:
+
+00:03:43.425 --> 00:03:46.561
+two point five zero times ten to the minus three.
+
+00:03:46.981 --> 00:03:54.947
+So two point five zero times ten to the minus three moles of HA is left, and the same amount of a minus has formed.
+
+00:03:55.367 --> 00:03:58.036
+The ratio is one, and log of one is zero.
+
+00:03:58.376 --> 00:04:00.117
+The pH equals pKa.
+
+00:04:01.287 --> 00:04:01.956
+Remember.
+
+00:04:02.296 --> 00:04:05.824
+First moles, then subtract, then look at what is in the flask.
+
+00:04:06.244 --> 00:04:07.517
+HA with A⁻:
+
+00:04:07.737 --> 00:04:08.749
+buffer equation.
+
+00:04:09.089 --> 00:04:10.133
+Only A⁻:
+
+00:04:10.353 --> 00:04:11.037
+Kb.
+
+00:04:11.377 --> 00:04:12.772
+Excess OH⁻:
+
+00:04:12.992 --> 00:04:13.894
+pOH.
+
+00:04:14.314 --> 00:04:17.426
+For a concentration, divide by the total volume.

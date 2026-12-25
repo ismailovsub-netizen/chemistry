@@ -1,12 +1,12 @@
-// Screens. The address (#learn, #u-a, #l-a-buffers, #t-a, #mix, #x-a1, #lookup, #r-formulae) says which one is showing.
+// Screens. The address (#learn, #u-a, #l-a-buffers, #t-a, #mix, #x-a1, #videos, #v-a-ph, #lookup, #r-formulae) says which one is showing.
 const KEY='chem-app-1',$=s=>document.querySelector(s),view=$('#view');
-let S={done:{},q:{},x:{},at:null},canSave=true;
+let S={done:{},q:{},x:{},v:{},at:null},canSave=true;
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}};
 
 const LESSONS=UNITS.flatMap(u=>u.lessons.map(l=>({...l,u})));
 // Lessons with a video: v/<lesson id>.mp4, .vtt and .jpg. They stay on the web, outside the offline copy, because they are large.
-const VIDEOS={'f-moles':'5:00','a-def':'3:43','a-ph':'3:52','a-strength':'4:30','a-strong':'4:11','a-weak':'4:23','a-buffers':'4:04','a-titr':'5:02'};
+const VIDEOS={'f-ions':'3:52','f-moles':'5:00','f-equations':'4:16','f-maths':'4:03','f-bonds':'4:16','f-energy':'3:48','f-organic':'4:00','e-dynamic':'3:04','e-kc':'3:27','e-q':'3:29','e-ice':'4:10','e-chat':'3:25','e-yield':'3:02','e-prac':'3:18','a-def':'3:43','a-ph':'3:52','a-strength':'4:30','a-strong':'4:11','a-weak':'4:23','a-salts':'4:29','a-buffers':'4:04','a-titr':'5:02','a-points':'4:19','a-ind':'3:55','o-names':'3:11','o-phys':'3:09','o-acidbase':'3:13','o-optical':'3:16','o-sn1':'3:34','o-sn2':'3:27','o-halo':'2:31','o-dehyd':'2:55'};
 const ASK={};for(const l of LESSONS)for(const i of l.items)if(i.id)ASK[i.id]={...i,l};
 for(const c of CARDS)ASK[c.id]={...c,l:{u:UNITS.find(u=>u.id===c.u)}};
 const idsOf=u=>Object.keys(ASK).filter(id=>ASK[id].t!=='c'&&ASK[id].l.u.id===u);
@@ -21,6 +21,9 @@ const minutes=l=>Math.max(2,Math.round(l.items.length*.6));
 const strip=()=>{const n=nextLesson();let k=0;return `<div class="strip" role="img" aria-label="${plural(LESSONS.filter(l=>S.done[l.id]).length,'lesson')} done out of ${LESSONS.length}">${UNITS.map(u=>`<span>${u.lessons.map(l=>{const c=UI[Math.round(k++/(LESSONS.length-1)*14)];return `<i${S.done[l.id]?` style="background:${c}"`:n&&n.id===l.id?' class="next"':''}></i>`}).join('')}</span>`).join('')}</div>`};
 const ring=(n,m)=>`<svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/>${n?`<circle cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="${n/m*100} 100"/>`:''}</svg>`;
 const row=(href,name,val='',sub='',lead='')=>`<a class="row" href="#${href}">${lead}<span>${name}${sub?`<small>${sub}</small>`:''}</span>${val?`<span class="val">${val}</span>`:''}</a>`;
+
+const tick=(on,word)=>`<b class="tick${on?' on':''}" ${on?`role="img" aria-label="${word}"`:'aria-hidden="true"'}>${on?'✓':''}</b>`;
+const videoRows=u=>u.lessons.filter(l=>VIDEOS[l.id]).map(l=>row('v-'+l.id,fmt(l.title),VIDEOS[l.id],'',tick(S.v[l.id],'Watched'))).join('');
 
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const canInstall=()=>!standalone()&&window.top===window&&location.protocol==='https:';
@@ -62,6 +65,11 @@ const PAGES={
     ${UNITS.map(u=>`<h2>${u.name}</h2><div class="list">${EXAM.filter(x=>x.u===u.id).map(x=>row(x.id,fmt(x.title),mark(x))).join('')}</div>`).join('')}
     <p class="note">All questions were written for this app. A1 is equilibrium, acids and bases. B1 is compounds with oxygen.</p>`;
   },
+  videos(){
+    const ids=LESSONS.map(l=>l.id).filter(id=>VIDEOS[id]);
+    return `<h1 tabindex="-1">Video lessons</h1><p class="sec">${ids.filter(id=>S.v[id]).length} of ${ids.length} watched. They need an internet connection.</p>
+    ${UNITS.map(u=>videoRows(u)?`<h2>${u.name}</h2><div class="list">${videoRows(u)}</div>`:'').join('')}`;
+  },
   lookup(){
     return `<h1 tabindex="-1">Look up</h1>
     <input class="search" id="find" type="search" placeholder="Search formulas and words" aria-label="Search formulas, definitions and mistakes" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -79,10 +87,10 @@ const PAGES={
 const total=x=>x.p.reduce((n,p)=>n+p[1].length,0);
 
 const unitPage=u=>`<a class="back" href="#learn">Learn</a><h1 tabindex="-1">${u.name}</h1><p class="sec">${u.about}</p>
-  <div class="list">${u.lessons.map(l=>row('l-'+l.id,fmt(l.title),minutes(l)+' min','',`<b class="tick${S.done[l.id]?' on':''}" ${S.done[l.id]?'role="img" aria-label="Done"':'aria-hidden="true"'}>${S.done[l.id]?'✓':''}</b>`)).join('')}</div>
-  ${u.lessons.some(l=>VIDEOS[l.id])?`<h2>Videos</h2><div class="list">${u.lessons.filter(l=>VIDEOS[l.id]).map(l=>row('v-'+l.id,fmt(l.title),VIDEOS[l.id])).join('')}</div>`:''}
+  <div class="list">${u.lessons.map(l=>row('l-'+l.id,fmt(l.title),minutes(l)+' min','',tick(S.done[l.id],'Done'))).join('')}</div>
+  ${videoRows(u)?`<h2>Videos</h2><div class="list">${videoRows(u)}</div>`:''}
   <a class="btn soft" href="#t-${u.id}">Practise this topic</a>`;
-const videoPage=l=>`<a class="back" href="#u-${l.u.id}">${l.u.name}</a><h1 tabindex="-1">${fmt(l.title)}</h1>
+const videoPage=l=>`<a class="back" href="#${route.back==='u-'+l.u.id?route.back:'videos'}">${route.back==='u-'+l.u.id?l.u.name:'Videos'}</a><h1 tabindex="-1">${fmt(l.title)}</h1>
   <video class="vid" controls playsinline preload="metadata" poster="v/${l.id}.jpg" src="v/${l.id}.mp4"><track kind="captions" srclang="en" label="English" src="v/${l.id}.vtt"></video>
   <p class="note" id="vfail" role="status" hidden>The video did not load. It needs an internet connection.</p>
   <a class="btn" href="#l-${l.id}">Start the lesson</a><a class="btn soft" href="v/${l.id}.mp4" download="${l.id}.mp4">Save the video for offline</a>`;
@@ -184,10 +192,12 @@ function route(){
   if(h==='missed'&&missedIds().length)return start({items:shuffle(missedIds()).slice(0,10).map(i=>ASK[i]),from:'practise'});
   if(x)x.p.forEach((p,i)=>R[x.id+'.'+i]=null);
   const vid=k==='v'&&VIDEOS[id]&&LESSONS.find(l=>l.id===id);
+  if(!vid)route.back=h;
   view.innerHTML=vid?videoPage(vid):k==='u'&&u?unitPage(u):x?examPage(x):ref?refPage(ref):(PAGES[h]||(h==='mix'||h==='missed'?PAGES.practise:PAGES.learn))();
   if(x)scoreBox(x);
-  if(vid)view.querySelector('video').onerror=()=>{$('#vfail').hidden=false};
-  const tab=ref||h==='lookup'?'lookup':x||h==='exam'?'exam':/^(practise|mix|missed)$/.test(h)?'practise':'learn';
+  if(vid){const v=view.querySelector('video');v.onerror=()=>{$('#vfail').hidden=false};
+    v.ontimeupdate=()=>{if(!S.v[id]&&v.currentTime>v.duration*.9){S.v[id]=1;save()}}}
+  const tab=vid||h==='videos'?'videos':ref||h==='lookup'?'lookup':x||h==='exam'?'exam':/^(practise|mix|missed)$/.test(h)?'practise':'learn';
   document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   scrollTo(0,0);
   if(route.ran)view.querySelector('h1').focus({preventScroll:true});route.ran=true;
