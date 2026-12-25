@@ -24,182 +24,182 @@ The definition has two halves, and each half earns a mark.
 00:00:33.575 --> 00:00:41.246
 A buffer solution resists large changes in pH, when small quantities of a strong acid or a strong base are added.
 
-00:00:42.416 --> 00:00:47.170
+00:00:42.416 --> 00:00:46.993
 A buffer contains a weak acid and its conjugate base, in similar amounts.
 
-00:00:47.590 --> 00:00:48.093
+00:00:47.413 --> 00:00:47.916
 Here:
 
-00:00:48.313 --> 00:00:50.903
+00:00:48.136 --> 00:00:50.707
 ethanoic acid and the ethanoate ion.
 
-00:00:51.323 --> 00:00:53.878
+00:00:51.127 --> 00:00:53.682
 Ammonium and ammonia are another example.
 
-00:00:55.048 --> 00:00:58.747
+00:00:54.852 --> 00:00:58.551
 Add a strong acid, and H₃O⁺ enters the solution.
 
-00:00:59.167 --> 00:01:01.579
+00:00:58.971 --> 00:01:01.483
 The base, ethanoate, accepts the proton.
 
-00:01:01.919 --> 00:01:04.871
+00:01:01.823 --> 00:01:04.775
 It becomes ethanoic acid, and water is left.
 
-00:01:05.291 --> 00:01:07.788
+00:01:05.195 --> 00:01:07.692
 So the added H₃O⁺ is used up.
 
-00:01:08.958 --> 00:01:12.355
+00:01:08.862 --> 00:01:12.259
 Add a strong base, and OH⁻ enters the solution.
 
-00:01:12.775 --> 00:01:17.249
+00:01:12.679 --> 00:01:17.153
 Now the acid, ethanoic acid, gives a proton to OH⁻.
 
-00:01:17.589 --> 00:01:19.838
+00:01:17.493 --> 00:01:19.815
 It becomes ethanoate, and water forms.
 
-00:01:20.258 --> 00:01:22.513
+00:01:20.235 --> 00:01:22.490
 The added OH⁻ is used up.
 
-00:01:22.853 --> 00:01:29.544
+00:01:22.830 --> 00:01:29.521
 In both cases the ratio of base to acid changes only a little, so the pH changes only a little.
 
-00:01:30.714 --> 00:01:34.799
+00:01:30.691 --> 00:01:34.776
 The pH is pKa plus log of a minus over HA.
 
-00:01:35.139 --> 00:01:37.687
+00:01:35.116 --> 00:01:37.664
 The base is on top, and the acid is below.
 
-00:01:38.107 --> 00:01:41.199
+00:01:38.084 --> 00:01:41.176
 You can use moles, because both are in the same volume.
 
-00:01:41.619 --> 00:01:42.565
+00:01:41.596 --> 00:01:42.542
 Equal amounts:
 
-00:01:42.784 --> 00:01:46.143
+00:01:42.761 --> 00:01:46.120
 log of one is zero, so pH equals pKa.
 
-00:01:46.483 --> 00:01:49.261
+00:01:46.460 --> 00:01:49.238
 For ethanoic acid, four point seven four.
 
-00:01:49.681 --> 00:01:51.446
+00:01:49.658 --> 00:01:51.423
 Twice as much base as acid:
 
-00:01:51.666 --> 00:01:54.495
+00:01:51.643 --> 00:01:54.472
 add log two, which is zero point three zero.
 
-00:01:54.835 --> 00:01:56.090
+00:01:54.812 --> 00:01:56.067
 Twice as much acid:
 
-00:01:56.310 --> 00:01:58.288
+00:01:56.287 --> 00:01:58.265
 subtract zero point three zero.
 
-00:01:59.458 --> 00:02:04.406
+00:01:59.435 --> 00:02:04.383
 A buffer works well from one pH unit below pKa to one unit above.
 
-00:02:04.826 --> 00:02:10.979
+00:02:04.803 --> 00:02:10.956
 For ethanoic acid and ethanoate, that is from three point seven four to five point seven four.
 
-00:02:11.399 --> 00:02:18.101
+00:02:11.376 --> 00:02:18.078
 Outside this range, one of the two is more than ten times smaller than the other, so there is too little of it to react.
 
-00:02:18.521 --> 00:02:23.197
+00:02:18.498 --> 00:02:23.173
 To choose a buffer for a given pH, take the pair with the closest pKa.
 
-00:02:24.367 --> 00:02:24.950
+00:02:24.343 --> 00:02:24.926
 One:
 
-00:02:25.170 --> 00:02:26.851
+00:02:25.146 --> 00:02:26.827
 mix the weak acid with its salt.
 
-00:02:27.271 --> 00:02:27.802
+00:02:27.247 --> 00:02:27.778
 Two:
 
-00:02:28.022 --> 00:02:30.655
+00:02:27.998 --> 00:02:30.632
 add a strong base to an excess of the weak acid.
 
-00:02:30.995 --> 00:02:33.741
+00:02:30.972 --> 00:02:33.593
 Part of the acid becomes the conjugate base.
 
-00:02:34.160 --> 00:02:34.753
+00:02:34.013 --> 00:02:34.606
 Three:
 
-00:02:34.973 --> 00:02:37.447
+00:02:34.826 --> 00:02:37.300
 add a strong acid to an excess of the salt.
 
-00:02:37.787 --> 00:02:39.721
+00:02:37.640 --> 00:02:39.574
 Part of the base becomes the acid.
 
-00:02:40.141 --> 00:02:45.724
+00:02:39.994 --> 00:02:45.577
 In ways two and three, use half as many moles of the strong reagent, and you get equal amounts:
 
-00:02:45.944 --> 00:02:47.512
+00:02:45.797 --> 00:02:47.365
 pH equals pKa.
 
-00:02:48.682 --> 00:02:51.801
+00:02:48.535 --> 00:02:51.654
 Do not write that the pH of a buffer stays constant.
 
-00:02:52.221 --> 00:02:53.418
+00:02:52.074 --> 00:02:53.271
 It changes a little.
 
-00:02:53.758 --> 00:02:54.355
+00:02:53.611 --> 00:02:54.208
 Write:
 
-00:02:54.575 --> 00:02:56.884
+00:02:54.428 --> 00:02:56.737
 it resists large changes in pH.
 
-00:02:57.304 --> 00:02:59.960
+00:02:57.157 --> 00:02:59.813
 And a strong acid cannot be part of a buffer.
 
-00:03:00.300 --> 00:03:05.977
+00:03:00.153 --> 00:03:05.830
 HCl and chloride are not a buffer, because no HCl molecules are left in water.
 
-00:03:07.147 --> 00:03:08.198
+00:03:07.000 --> 00:03:08.051
 Exam question.
 
-00:03:08.538 --> 00:03:19.817
+00:03:08.391 --> 00:03:19.768
 One cubic decimetre of solution contains six point eight zero grams of sodium methanoate and zero point zero five zero zero moles of methanoic acid.
 
-00:03:20.157 --> 00:03:22.379
+00:03:20.108 --> 00:03:22.331
 pKa is three point seven five.
 
-00:03:22.719 --> 00:03:23.842
+00:03:22.671 --> 00:03:23.793
 Find the pH.
 
-00:03:24.262 --> 00:03:25.683
+00:03:24.213 --> 00:03:25.707
 The base is methanoate.
 
-00:03:26.023 --> 00:03:27.645
+00:03:26.047 --> 00:03:27.669
 Find its amount from the mass.
 
-00:03:27.985 --> 00:03:30.436
+00:03:28.009 --> 00:03:30.459
 It is zero point one zero zero moles.
 
-00:03:30.856 --> 00:03:32.008
+00:03:30.879 --> 00:03:32.031
 Base over acid:
 
-00:03:32.228 --> 00:03:36.934
+00:03:32.251 --> 00:03:36.957
 zero point one zero zero over zero point zero five zero zero.
 
-00:03:37.354 --> 00:03:39.483
+00:03:37.377 --> 00:03:39.506
 Log two is zero point three zero.
 
-00:03:39.823 --> 00:03:42.070
+00:03:39.846 --> 00:03:42.093
 The pH is four point zero five.
 
-00:03:42.490 --> 00:03:43.047
+00:03:42.513 --> 00:03:43.070
 Check:
 
-00:03:43.267 --> 00:03:47.014
+00:03:43.290 --> 00:03:47.037
 there is more base than acid, so the pH is above pKa.
 
-00:03:48.184 --> 00:03:48.853
+00:03:48.207 --> 00:03:48.876
 Remember.
 
-00:03:49.193 --> 00:03:52.709
+00:03:49.216 --> 00:03:52.606
 A buffer contains a weak acid and its conjugate base.
 
-00:03:53.129 --> 00:03:59.074
+00:03:53.026 --> 00:03:58.971
 It resists large changes in pH when small quantities of strong acid or base are added.
 
-00:03:59.494 --> 00:04:02.859
+00:03:59.391 --> 00:04:02.756
 pH is pKa plus log of base over acid.
