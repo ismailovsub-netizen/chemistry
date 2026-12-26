@@ -93,7 +93,7 @@ const unitPage=u=>`<a class="back" href="#learn">Learn</a><h1 tabindex="-1">${u.
   ${videoRows(u)?`<h2>Videos</h2><div class="list">${videoRows(u)}</div>`:''}
   <a class="btn soft" href="#t-${u.id}">Practise this topic</a>`;
 const videoPage=l=>`<a class="back" href="#${route.back==='u-'+l.u.id?route.back:'videos'}">${route.back==='u-'+l.u.id?l.u.name:'Videos'}</a><h1 tabindex="-1">${fmt(l.title)}</h1>
-  <video class="vid" data-film="${l.id}" controls playsinline preload="metadata" poster="v/${l.id}.jpg"><track kind="captions" srclang="en" label="English" src="v/${l.id}.vtt"></video>
+  <video class="vid" data-film="${l.id}" controls playsinline preload="metadata" poster="v/${l.id}.jpg"></video>
   <a class="btn" href="#l-${l.id}">Start the lesson</a>`;
 const refPage=r=>`<a class="back" href="#lookup">Look up</a><h1 tabindex="-1">${r.title}</h1><div class="md">${blocks(r.b)}</div>`;
 
