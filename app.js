@@ -5,7 +5,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));localStorage.se
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}};
 
 const LESSONS=UNITS.flatMap(u=>u.lessons.map(l=>({...l,u})));
-// Lessons with a video: v/<lesson id>.mp4, .vtt and .jpg. They stay on the web, outside the offline copy, because they are large.
+// Lessons with a video: v/<lesson id>.mp4, .vtt and .jpg. They stay on the web until someone downloads them in the app (offline-videos.js).
 const VIDEOS={'f-ions':'3:52','f-moles':'5:00','f-equations':'4:16','f-maths':'4:03','f-bonds':'4:17','f-energy':'3:48','f-organic':'4:01','e-dynamic':'3:04','e-kc':'3:27','e-q':'3:29','e-ice':'4:10','e-chat':'3:25','e-yield':'3:02','e-prac':'3:18','a-def':'3:42','a-ph':'3:52','a-strength':'4:30','a-strong':'4:11','a-weak':'4:23','a-salts':'4:29','a-buffers':'4:04','a-titr':'5:02','a-points':'4:19','a-ind':'3:55','o-names':'3:11','o-phys':'3:09','o-acidbase':'3:14','o-optical':'3:16','o-sn1':'3:35','o-sn2':'3:28','o-halo':'2:32','o-dehyd':'2:56','o-oxid':'3:10','o-carbonyl':'3:22','o-redox':'2:58','o-acids':'3:03','o-esters':'2:52'};
 const ASK={};for(const l of LESSONS)for(const i of l.items)if(i.id)ASK[i.id]={...i,l};
 for(const c of CARDS)ASK[c.id]={...c,l:{u:UNITS.find(u=>u.id===c.u)}};
@@ -23,6 +23,8 @@ const ring=(n,m)=>`<svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><cir
 const row=(href,name,val='',sub='',lead='')=>`<a class="row" href="#${href}">${lead}<span>${name}${sub?`<small>${sub}</small>`:''}</span>${val?`<span class="val">${val}</span>`:''}</a>`;
 
 const tick=(on,word)=>`<b class="tick${on?' on':''}" ${on?`role="img" aria-label="${word}"`:'aria-hidden="true"'}>${on?'✓':''}</b>`;
+// The size and version of each video. "node check.mjs --stamp" writes this line.
+const FILMS={'f-ions':[5138903,'5d8cdc7b'],'f-moles':[9041328,'b55cecb2'],'f-equations':[6209304,'408cbeac'],'f-maths':[5325784,'34c198d3'],'f-bonds':[5847204,'6e5051ec'],'f-energy':[5682774,'c059d5f9'],'f-organic':[5476867,'ecff91ce'],'e-dynamic':[5221649,'6b141938'],'e-kc':[4763008,'7e5b60c3'],'e-q':[4664726,'fcbbb6c0'],'e-ice':[5343849,'8f042649'],'e-chat':[5645728,'2754e7d4'],'e-yield':[4523620,'fcc70a85'],'e-prac':[4438580,'0b65f3a1'],'a-def':[5400188,'b64827c3'],'a-ph':[5232949,'c0d038b6'],'a-strength':[7739127,'46a72ece'],'a-strong':[6444828,'fa2fc27a'],'a-weak':[5883018,'36fd4d2b'],'a-salts':[6880531,'9daaade5'],'a-buffers':[6369654,'fb391d5f'],'a-titr':[6702422,'bd7b7523'],'a-points':[5795831,'9f8321ba'],'a-ind':[5294887,'566e1171'],'o-names':[4082284,'8b8327d9'],'o-phys':[5074174,'08105e44'],'o-acidbase':[4579174,'41d1d7b8'],'o-optical':[4699835,'55f08b18'],'o-sn1':[4965499,'dd74e500'],'o-sn2':[4858020,'452525a7'],'o-halo':[3518441,'e5e5ea84'],'o-dehyd':[3901674,'3405fc78'],'o-oxid':[4475511,'4613665d'],'o-carbonyl':[4501607,'9bb5ea2d'],'o-redox':[4240080,'7ba39927'],'o-acids':[4283571,'dec4dcd7'],'o-esters':[3854109,'c9b5877b']};
 const videoRows=u=>u.lessons.filter(l=>VIDEOS[l.id]).map(l=>row('v-'+l.id,fmt(l.title),VIDEOS[l.id],'',tick(S.v[l.id],'Watched'))).join('');
 
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -67,7 +69,7 @@ const PAGES={
   },
   videos(){
     const ids=LESSONS.map(l=>l.id).filter(id=>VIDEOS[id]);
-    return `<h1 tabindex="-1">Video lessons</h1><p class="sec">${ids.filter(id=>S.v[id]).length} of ${ids.length} watched. They need an internet connection.</p>
+    return `<h1 tabindex="-1">Video lessons</h1><p class="sec">${ids.filter(id=>S.v[id]).length} of ${ids.length} watched.</p><div data-offline></div>
     ${UNITS.map(u=>videoRows(u)?`<h2>${u.name}</h2><div class="list">${videoRows(u)}</div>`:'').join('')}`;
   },
   lookup(){
@@ -91,9 +93,8 @@ const unitPage=u=>`<a class="back" href="#learn">Learn</a><h1 tabindex="-1">${u.
   ${videoRows(u)?`<h2>Videos</h2><div class="list">${videoRows(u)}</div>`:''}
   <a class="btn soft" href="#t-${u.id}">Practise this topic</a>`;
 const videoPage=l=>`<a class="back" href="#${route.back==='u-'+l.u.id?route.back:'videos'}">${route.back==='u-'+l.u.id?l.u.name:'Videos'}</a><h1 tabindex="-1">${fmt(l.title)}</h1>
-  <video class="vid" controls playsinline preload="metadata" poster="v/${l.id}.jpg" src="v/${l.id}.mp4"><track kind="captions" srclang="en" label="English" src="v/${l.id}.vtt"></video>
-  <p class="note" id="vfail" role="status" hidden>The video did not load. It needs an internet connection.</p>
-  <a class="btn" href="#l-${l.id}">Start the lesson</a><a class="btn soft" href="v/${l.id}.mp4" download="${l.id}.mp4">Save the video for offline</a>`;
+  <video class="vid" data-film="${l.id}" controls playsinline preload="metadata" poster="v/${l.id}.jpg"><track kind="captions" srclang="en" label="English" src="v/${l.id}.vtt"></video>
+  <a class="btn" href="#l-${l.id}">Start the lesson</a>`;
 const refPage=r=>`<a class="back" href="#lookup">Look up</a><h1 tabindex="-1">${r.title}</h1><div class="md">${blocks(r.b)}</div>`;
 
 // Search: every line of the reference pages is one entry, filed under the bold line above it.
@@ -195,7 +196,7 @@ function route(){
   if(!vid)route.back=h;
   view.innerHTML=vid?videoPage(vid):k==='u'&&u?unitPage(u):x?examPage(x):ref?refPage(ref):(PAGES[h]||(h==='mix'||h==='missed'?PAGES.practise:PAGES.learn))();
   if(x)scoreBox(x);
-  if(vid){const v=view.querySelector('video');v.onerror=()=>{$('#vfail').hidden=false};
+  if(vid){const v=view.querySelector('video');
     v.ontimeupdate=()=>{if(!S.v[id]&&v.currentTime>v.duration*.9){S.v[id]=1;save()}}}
   const tab=vid||h==='videos'?'videos':ref||h==='lookup'?'lookup':x||h==='exam'?'exam':/^(practise|mix|missed)$/.test(h)?'practise':'learn';
   document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -237,6 +238,7 @@ document.addEventListener('submit',e=>{e.preventDefault();check()});
 document.addEventListener('input',e=>{if(e.target.id==='find')search(e.target.value)});
 addEventListener('hashchange',route);
 route();
+offlineVideos('chemistry',FILMS);
 
 if('serviceWorker' in navigator&&window.top===window&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});

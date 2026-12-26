@@ -27,5 +27,8 @@ let eq=0;for(const t of right)for(let l of t.split('\n')){l=l.replace(/^(= |\d+\
 if(!near(2.5,{a:2.5,tol:.02})||near(3,{a:2.5,tol:.02}))bad.push('near');
 console.log(`${L.length} lessons, ${I.filter(i=>i.id).length} questions, ${CARDS.length} cards, ${EXAM.length} exam sets, ${eq} equations balanced or listed below`);
 if(bad.length){console.log(bad.join('\n'));process.exit(1)}
-if(process.argv.includes('--stamp')){const sw=read('sw.js'),h=createHash('sha256');for(const f of /FILES=\[(.*?)\]/.exec(sw)[1].match(/'[^']+'/g).map(s=>s.slice(1,-1)).filter(f=>f!=='./'))h.update(fs.readFileSync(dir+f));
+if(process.argv.includes('--stamp')){
+  const ids=[.../const VIDEOS=\{(.*?)\}/s.exec(read('app.js'))[1].matchAll(/'([\w-]+)':/g)].map(m=>m[1]),films=ids.map(id=>{const b=fs.readFileSync(`${dir}v/${id}.mp4`);return `'${id}':[${b.length},'${createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex').slice(0,8)}']`});
+  fs.writeFileSync(dir+'app.js',read('app.js').replace(/^const FILMS=.*$/m,`const FILMS={${films}};`));
+  const sw=read('sw.js'),h=createHash('sha256');for(const f of /FILES=\[(.*?)\]/.exec(sw)[1].match(/'[^']+'/g).map(s=>s.slice(1,-1)).filter(f=>f!=='./'))h.update(fs.readFileSync(dir+f));
   fs.writeFileSync(dir+'sw.js',sw.replace(/chemistry-[0-9a-f]{10}/,'chemistry-'+h.digest('hex').slice(0,10)));console.log('stamped')}
